@@ -10,7 +10,7 @@
 
   & a {
     display: inline-block;
-    padding: var(--space-lg) var(--space-xl);
+    padding: var(--space-md) var(--space-lg);
     min-inline-size: 15ch;
     border-radius: var(--border-radius);
     color: var(--font-primary);
@@ -22,7 +22,7 @@
       display: inline-block;
       height: 1.2em;
       vertical-align: -0.25em;
-      margin-inline-end: var(--space-md);
+      margin-inline-end: var(--space-sm);
     }
   }
 }

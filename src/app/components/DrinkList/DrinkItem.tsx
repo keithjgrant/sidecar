@@ -12,7 +12,7 @@ const PreviewLink = styled(Link)`
   --heading-size: 1rem;
   display: flex;
   align-items: start;
-  gap: var(--space-lg);
+  gap: var(--space-md);
   height: 100%;
   border: 1px solid var(--border-color);
   background: var(--bg-main);
@@ -61,7 +61,7 @@ const TagPreview = styled.ul`
   padding-inline-start: unset;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-md);
+  gap: var(--space-sm);
   color: var(--text-interactive);
   font-size: var(--font-size-sm);
 

@@ -1,6 +1,6 @@
 .page-footer {
-  --_prose-flow: var(--space-xs);
-  margin-block-start: var(--space-xl);
+  --_prose-flow: var(--space-xxs);
+  margin-block-start: var(--space-lg);
   padding: 1rem;
   color: var(--text-subtle);
   font-size: 0.8rem;

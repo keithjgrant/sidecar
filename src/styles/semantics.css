@@ -69,12 +69,13 @@
   --letter-spacing-uppercase: ;
 
   /* spacing */
-  --space-xs: 0.1875em;
-  --space-sm: 0.3125em;
-  --space-md: 0.4375em;
-  --space-lg: 0.75em;
-  --space-xl: 1.5em;
-  --space-xxl: 3em;
+  --space-xxs: 0.236em;
+  --space-xs: 0.382em;
+  --space-sm: 0.618em;
+  --space-md: 1em;
+  --space-lg: 1.618em;
+  --space-xl: 2.618em;
+  --space-xxl: 4.236em;
 
   /* borders */
   --border-radius-sm: 7px;

@@ -1,6 +1,6 @@
 .ingredient-list {
-  padding: var(--space-md);
-  padding-inline-start: var(--space-xl);
+  padding: var(--space-sm);
+  padding-inline-start: var(--space-lg);
   list-style-type: none;
   line-height: 1.4;
 

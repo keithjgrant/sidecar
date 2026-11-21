@@ -30,7 +30,7 @@
 
     & > h1 {
       font-size: var(--font-size-xxl);
-      margin-block: var(--space-xxl) var(--space-xl);
+      margin-block: var(--space-xl) var(--space-lg);
       text-align: center;
       font-weight: var(--font-weight);
       font-family: var(--font-display);

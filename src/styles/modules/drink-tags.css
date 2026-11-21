@@ -1,8 +1,8 @@
 .drink-tags {
-  --_drink-tags--gap: var(--space-sm);
+  --_drink-tags--gap: var(--space-xs);
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-md) var(--space-sm);
+  gap: var(--space-sm) var(--space-xs);
   align-items: baseline;
   padding-inline-start: 0;
   list-style-type: none;
@@ -51,6 +51,6 @@
 
 .drink-tags__toggle {
   border-radius: 3px;
-  padding: var(--space-xs) var(--space-sm);
+  padding: var(--space-xxs) var(--space-xs);
   color: var(--text-secondary);
 }
