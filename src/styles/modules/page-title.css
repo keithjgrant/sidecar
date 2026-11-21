@@ -29,7 +29,7 @@
     padding-block-end: unset;
 
     & > h1 {
-      font-size: var(--font-size-xl);
+      font-size: var(--font-size-xxl);
       margin-block: var(--space-xxl) var(--space-xl);
       text-align: center;
       font-weight: var(--font-weight);

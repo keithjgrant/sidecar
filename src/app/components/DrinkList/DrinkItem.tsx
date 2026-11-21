@@ -50,6 +50,10 @@ const DrinkName = styled.div`
   font-size: var(--font-size-lg);
   font-family: var(--font-display);
   text-box: trim-both cap alphabetic;
+
+  @media (width >= 560px) {
+    font-size: var(--font-size-xl);
+  }
 `;
 
 const TagPreview = styled.ul`

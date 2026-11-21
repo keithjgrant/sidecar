@@ -60,12 +60,6 @@
   --font-size-xl: 1.8rem;
   --font-size-xxl: 2.6rem;
 
-  /* TODO are these module decisions? */
-  @media (width >= 560px) {
-    --font-size-lg: 1.6rem;
-    --font-size-xl: 2.6rem;
-  }
-
   --font-weight-light: 300;
   --font-weight-normal: 400;
   --font-weight-bold: 700;
