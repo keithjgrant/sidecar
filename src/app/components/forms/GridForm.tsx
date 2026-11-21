@@ -3,6 +3,7 @@ import styled from 'styled-components';
 
 const nbsp = '\u00A0';
 
+/* DEPRECATED */
 const GridForm = styled.form`
   display: grid;
   grid-gap: var(--gap-size);
@@ -26,6 +27,7 @@ interface GridFormLabelProps {
   children: React.ReactNode;
 }
 
+/* DEPRECATED */
 export function GridFormLabel({ props, children }: GridFormLabelProps) {
   if (typeof children === 'string') {
     return <Label {...props}>{children.replace(' ', nbsp)}</Label>;

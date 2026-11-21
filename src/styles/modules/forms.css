@@ -1,0 +1,13 @@
+.grid-form {
+  display: grid;
+  gap: var(--space-sm);
+  align-items: baseline;
+
+  @media (width <= 650px) {
+    grid-template-columns: min-content auto;
+
+    & label {
+      text-align: end;
+    }
+  }
+}

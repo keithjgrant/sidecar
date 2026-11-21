@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import Card from '../../components/Card';
 import CollapseToggle from '../../components/CollapseToggle';
-import { GridForm, GridFormLabel, ButtonGroup, TextInput } from '../../components/forms';
+import { ButtonGroup, TextInput } from '../../components/forms';
 import CollapsibleSection from '../../components/CollapsibleSection';
 import TagList from '../../components/TagList';
 import { getParams, setParam } from '../../lib/qs';
@@ -52,14 +52,13 @@ export default function TagsExplore({ tags }: TagsExploreProps) {
           )}
         >
           <Card style={{ marginRight: ALPHA_INDEX_GUTTER }}>
-            <GridForm
+            <form
+              className="grid-form"
               onSubmit={(event) => {
                 event.preventDefault();
               }}
             >
-              <GridFormLabel props={{ htmlFor: 'tag-search' }}>
-                Search
-              </GridFormLabel>
+              <label htmlFor="tag-search">Search</label>
               <TextInput
                 id="tag-search"
                 name="q"
@@ -70,7 +69,7 @@ export default function TagsExplore({ tags }: TagsExploreProps) {
                   setParam('q', value);
                 }}
               />
-              <GridFormLabel>Kind</GridFormLabel>
+              <label>Kind</label>
               <ButtonGroup
                 name="kind"
                 value={kind}
@@ -80,7 +79,7 @@ export default function TagsExplore({ tags }: TagsExploreProps) {
                   setParam('kind', value);
                 }}
               />
-            </GridForm>
+            </form>
           </Card>
         </CollapsibleSection>
       </FilterBar>

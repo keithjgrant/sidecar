@@ -11,7 +11,7 @@ body {
   margin: unset;
   color: var(--text-primary);
   background-color: var(--bg-body);
-  background-image: url(/images/paisley-left.svg);
+  background-image: url('/images/paisley-left.svg');
   background-size: 300px;
   background-position: left calc(100vh - 515px);
   background-repeat: no-repeat;
@@ -20,7 +20,8 @@ body {
   line-height: var(--line-height-normal);
   overflow-x: hidden;
 }
-@media (min-width: 600px) {
+
+@media (width >= 600px) {
   body {
     background-size: 500px;
     background-position: left calc(100vh - 880px);
@@ -33,10 +34,12 @@ a:any-link {
   transition: color 0.2s linear;
   text-decoration-color: var(--white);
 }
+
 a:hover {
   color: var(--text-interactive-hover);
   transition: none;
 }
+
 a:active {
   color: var(--accent-interactive-active);
 }
@@ -69,7 +72,7 @@ button {
 }
 
 svg {
-  fill: currentColor;
+  fill: currentcolor;
   height: 1em;
 }
 

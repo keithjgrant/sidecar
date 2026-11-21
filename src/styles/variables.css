@@ -33,9 +33,7 @@
 
   --font-display: var(--font-heading);
 
-  /* stylelint-disable unit-whitelist */
   --fill-height: calc(100vh - 70px);
-  /* stylelint-disable unit-whitelist */
 
   --card-bg: var(--gray-dark);
   --card-border: rgba(255, 255, 255, 0.1);

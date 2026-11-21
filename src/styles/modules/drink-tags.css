@@ -1,5 +1,4 @@
 .drink-tags {
-  --_drink-tags--gap: var(--space-xs);
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm) var(--space-xs);

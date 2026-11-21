@@ -1,7 +1,7 @@
 :root {
   /* color — text */
   --text-primary: var(--gray-3);
-  --text-secondary: var(--gray-6);
+  --text-secondary: var(--gray-5);
   --text-subtle: var(--gray-9);
   --text-interactive: var(--orange-5);
   --text-interactive-hover: var(--orange-3);
@@ -37,7 +37,7 @@
   --border-color: oklch(from var(--gray-4) l c h / 0.4);
   --border-color-subtle: ;
   --border-brand: var(--orange-5);
-  --border-brand-secondary: ;
+  --border-brand-secondary: var(--orange-4);
   --border-success: ;
   --border-warning: ;
   --border-danger: ;
@@ -105,7 +105,7 @@
   --z-toast: 170;
 
   /* misc */
-  --focus-ring: ;
+  --focus-ring: var(--cyan-5);
   --box-shadow: 2px 4px 6px var(--gray-13);
 
   /*
@@ -113,6 +113,7 @@
   */
 
   --footer-height: 70px;
+
   @media (width >= 450px) {
     --footer-height: 55px;
   }
