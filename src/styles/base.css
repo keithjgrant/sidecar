@@ -16,7 +16,7 @@ body {
   background-position: left calc(100vh - 515px);
   background-repeat: no-repeat;
   font-family: var(--font-body);
-  font-weight: 300;
+  font-weight: var(--font-weight-light);
   line-height: var(--line-height-normal);
   overflow-x: hidden;
 }

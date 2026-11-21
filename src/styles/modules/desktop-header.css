@@ -32,6 +32,7 @@
   list-style-type: none;
   display: flex;
   gap: var(--space-lg);
+  font-weight: var(--font-weight-bold);
 
   & li {
     flex: 1 0 max-content;
@@ -41,5 +42,10 @@
   & a:any-link {
     color: var(--text-inverse);
     text-decoration: none;
+  }
+  & a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
   }
 }
