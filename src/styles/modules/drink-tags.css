@@ -48,7 +48,7 @@
   }
 }
 
-.drink-tags__toggle {
+.drink--tags__toggle {
   border-radius: 3px;
   padding: var(--space-xxs) var(--space-xs);
   color: var(--text-secondary);

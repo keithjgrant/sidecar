@@ -27,19 +27,23 @@
     transform: scale(0.9);
     opacity: 0;
   }
+
   to {
     transform: none;
     opacity: 1;
   }
 }
+
 @keyframes page-back {
   from {
     transform: none;
   }
+
   to {
     transform: translateX(100vw);
   }
 }
+
 .page-animation-wrapper {
   @media (display-mode: standalone) {
     &.in {
@@ -54,6 +58,7 @@
     animation-fill-mode: forwards;
   }
 }
+
 html:has(.page-animation-wrapper.out) {
   overflow-x: clip;
 }
