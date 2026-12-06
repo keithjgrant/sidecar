@@ -17,7 +17,7 @@ export default {
     ],
     'custom-property-empty-line-before': null,
     'custom-property-pattern': [
-      '^([a-z_][a-z0-9]*)(-[a-z0-9]+)*$',
+      '^([a-z_][a-z0-9]*)(--?[a-z0-9]+)*$',
       {
         message: (name) =>
           `Expected custom property name "${name}" to be kebab-case`,

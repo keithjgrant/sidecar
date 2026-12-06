@@ -29,7 +29,10 @@ jobs:
         run: npm ci
 
       - name: Typecheck
-        run: npm run type-check
+        run: npm run tsc
+
+      - name: EsLint
+        run: npm run eslint
 
       - name: Test
         run: npm run test:run
