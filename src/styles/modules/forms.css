@@ -3,11 +3,29 @@
   gap: var(--space-sm);
   align-items: baseline;
 
-  @media (width <= 650px) {
+  @media (width >= 650px) {
     grid-template-columns: min-content auto;
 
     & label {
       text-align: end;
     }
+  }
+}
+
+.text-input {
+  max-inline-size: 20em;
+  outline: 0;
+  color: var(--text-secondary);
+
+  &:hover {
+    color: var(--text-primary);
+  }
+
+  &:focus {
+    outline: 1px solid var(--focus-ring);
+  }
+
+  &::placeholder {
+    color: var(--text-subtle);
   }
 }

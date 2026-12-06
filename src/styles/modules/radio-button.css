@@ -41,6 +41,6 @@
   &[disabled] {
     cursor: default;
     color: var(--text-brand);
-    box-shadow: inset 3px 3px 5px var(--bg-inset);
+    background-color: var(--bg-main);
   }
 }

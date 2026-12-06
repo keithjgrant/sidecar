@@ -1,7 +1,7 @@
 import { colorContrast } from 'argot-css/stylelint';
 
 export default {
-  // extends: ['argot-css/stylelint-default'],
+  extends: ['argot-css/stylelint-default'],
   extends: ['stylelint-config-standard'],
   plugins: ['stylelint-value-no-unknown-custom-properties', colorContrast],
   rules: {

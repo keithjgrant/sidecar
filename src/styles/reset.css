@@ -5,11 +5,13 @@
 }
 
 html {
-  /* -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    font-synthesis: none; */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizelegibility;
+  font-synthesis: none;
 
+  /* stylelint-disable-next-line property-no-vendor-prefix */
   -moz-text-size-adjust: none;
+  /* stylelint-disable-next-line property-no-vendor-prefix */
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
 }

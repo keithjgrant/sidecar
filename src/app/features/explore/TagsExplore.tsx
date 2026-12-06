@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import Card from '../../components/Card';
 import CollapseToggle from '../../components/CollapseToggle';
-import { ButtonGroup, TextInput } from '../../components/forms';
+import { ButtonGroup } from '../../components/forms';
 import CollapsibleSection from '../../components/CollapsibleSection';
 import TagList from '../../components/TagList';
 import { getParams, setParam } from '../../lib/qs';
@@ -59,14 +59,16 @@ export default function TagsExplore({ tags }: TagsExploreProps) {
               }}
             >
               <label htmlFor="tag-search">Search</label>
-              <TextInput
+              <input
                 id="tag-search"
+                className="text-input"
+                type="search"
                 name="q"
                 value={query}
                 placeholder="Filter tags"
-                onChange={(value) => {
-                  setQuery(value);
-                  setParam('q', value);
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setParam('q', e.target.value);
                 }}
               />
               <label>Kind</label>

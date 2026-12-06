@@ -17,6 +17,7 @@
 @import './bar-filter-notice.css';
 @import './footer.css';
 
+/* TODO: clean up & consolidate */
 .button {
   padding: var(--input-padding);
   border: 1px solid var(--brand-primary);
