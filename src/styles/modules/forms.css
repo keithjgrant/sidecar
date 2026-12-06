@@ -1,7 +1,15 @@
 .grid-form {
   display: grid;
-  gap: var(--space-sm);
+  gap: var(--space-md);
   align-items: baseline;
+
+  & label {
+    text-box: trim-both cap alphabetic;
+  }
+
+  & label:not(:first-child) {
+    margin-block-end: calc((var(--space-md) - var(--space-sm)) * -1);
+  }
 
   @media (width >= 650px) {
     grid-template-columns: min-content auto;

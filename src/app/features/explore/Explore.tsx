@@ -70,7 +70,7 @@ export default function Explore({ drinks, imageMap }: ExploreProps) {
           </Controls>
         )}
       >
-        <Card style={{ marginRight: ALPHA_INDEX_GUTTER }}>
+        <div className="card" style={{ marginRight: ALPHA_INDEX_GUTTER }}>
           <form
             className="grid-form"
             onSubmit={(event) => {
@@ -119,7 +119,7 @@ export default function Explore({ drinks, imageMap }: ExploreProps) {
               }}
             />
           </form>
-        </Card>
+        </div>
       </CollapsibleSection>
       <BarFilterNotice
         active={isFiltering}

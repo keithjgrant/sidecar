@@ -70,7 +70,7 @@ export default function TenBottleBar({
 
   return (
     <>
-      <Card>
+      <div className="card">
         <form className="grid-form">
           <label>Type of vermouth</label>
           <ButtonGroup
@@ -106,7 +106,7 @@ export default function TenBottleBar({
             }
           />
         </form>
-      </Card>
+      </div>
       <DrinkList drinks={drinks} imageMap={imageMap} />
     </>
   );

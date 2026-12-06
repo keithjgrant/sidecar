@@ -51,7 +51,7 @@ export default function TagsExplore({ tags }: TagsExploreProps) {
             </CollapseToggle>
           )}
         >
-          <Card style={{ marginRight: ALPHA_INDEX_GUTTER }}>
+          <div className="card" style={{ marginRight: ALPHA_INDEX_GUTTER }}>
             <form
               className="grid-form"
               onSubmit={(event) => {
@@ -82,7 +82,7 @@ export default function TagsExplore({ tags }: TagsExploreProps) {
                 }}
               />
             </form>
-          </Card>
+          </div>
         </CollapsibleSection>
       </FilterBar>
       {!filtered.length ? (
