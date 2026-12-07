@@ -101,13 +101,14 @@ export default function BarCatalogGroup({
     <Group>
       <CollapsibleSection
         startExpanded={false}
-        renderToggle={({ toggle, isExpanded }) => (
+        renderToggle={({ toggle, isExpanded, ariaControls }) => (
           <SectionHeader>
             <SectionToggle
               type="button"
               onClick={toggle}
               $isExpanded={isExpanded}
               aria-expanded={isExpanded}
+              aria-controls={ariaControls}
             >
               <SectionTitle $isExpanded={isExpanded}>
                 {group.label}

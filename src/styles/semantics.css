@@ -78,9 +78,9 @@
   --space-xxl: 4.236em;
 
   /* borders */
-  --border-radius-sm: 7px;
+  --border-radius-sm: 5px;
   --border-radius-md: 12px;
-  --border-radius: var(--border-radius-md); /* not in argot */
+  --border-radius: var(--border-radius-md); /* TODO: rename; not in argot */
   --border-radius-lg: 24px;
 
   /* motion */

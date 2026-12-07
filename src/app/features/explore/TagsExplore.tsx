@@ -44,8 +44,12 @@ export default function TagsExplore({ tags }: TagsExploreProps) {
       <FilterBar>
         <CollapsibleSection
           startExpanded={filtersSet}
-          renderToggle={({ toggle, isExpanded }) => (
-            <CollapseToggle isExpanded={isExpanded} onClick={toggle}>
+          renderToggle={({ toggle, isExpanded, ariaControls }) => (
+            <CollapseToggle
+              isExpanded={isExpanded}
+              onClick={toggle}
+              ariaControls={ariaControls}
+            >
               Filter
             </CollapseToggle>
           )}

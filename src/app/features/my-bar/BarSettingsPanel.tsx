@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import Card from '../../components/Card';
 import CollapseToggle from '../../components/CollapseToggle';
 import CollapsibleSection from '../../components/CollapsibleSection';
 import { ButtonGroup, Checkbox } from '../../components/forms';
@@ -122,13 +121,17 @@ export default function BarSettingsPanel({
     <SettingsBlock>
       <CollapsibleSection
         startExpanded={startExpanded}
-        renderToggle={({ toggle, isExpanded }) => (
-          <CollapseToggle isExpanded={isExpanded} onClick={toggle}>
+        renderToggle={({ toggle, isExpanded, ariaControls }) => (
+          <CollapseToggle
+            isExpanded={isExpanded}
+            onClick={toggle}
+            ariaControls={ariaControls}
+          >
             Settings
           </CollapseToggle>
         )}
       >
-        <Card>
+        <div className="card">
           <SettingsBody>
             <SettingsField>
               <InfoToggle label="Filtering" helpId="bar-filtering-help">
@@ -174,7 +177,7 @@ export default function BarSettingsPanel({
               </SettingsHelp>
             </SettingsField>
           </SettingsBody>
-        </Card>
+        </div>
       </CollapsibleSection>
     </SettingsBlock>
   );

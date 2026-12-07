@@ -58,9 +58,13 @@ export default function Explore({ drinks, imageMap }: ExploreProps) {
     <>
       <CollapsibleSection
         startExpanded={filtersSet}
-        renderToggle={({ toggle, isExpanded }) => (
+        renderToggle={({ toggle, isExpanded, ariaControls }) => (
           <Controls>
-            <CollapseToggle isExpanded={isExpanded} onClick={toggle}>
+            <CollapseToggle
+              isExpanded={isExpanded}
+              onClick={toggle}
+              ariaControls={ariaControls}
+            >
               Filter
             </CollapseToggle>
             <Link className="button" to="/find-a-drink">

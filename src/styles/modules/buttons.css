@@ -1,0 +1,36 @@
+.button {
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--border-brand);
+  border-radius: var(--border-radius-sm);
+  background-color: var(--bg-inset);
+  color: var(--text-brand);
+  font-weight: 400;
+  text-decoration: none;
+  text-box: trim-both cap alphabetic;
+}
+
+.button:hover {
+  color: var(--text-primary);
+}
+
+.button--toggle {
+  position: relative;
+  padding-right: 1.8em !important;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0.5em;
+    right: 0.5em;
+    border: 0.3em solid transparent;
+    border-left-color: currentcolor;
+    transform-origin: 0.15em center;
+    transition: rotate 0.2s var(--ease-out);
+  }
+
+  &[aria-expanded='true'] {
+    &::after {
+      rotate: 90deg;
+    }
+  }
+}

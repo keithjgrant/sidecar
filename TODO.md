@@ -4,3 +4,4 @@ Redesign TODO
   - check ten bottle bar tag page
 - remove image graphql queries
 - Node to v24
+- fix toast message hidden behind title bar

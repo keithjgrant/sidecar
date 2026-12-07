@@ -11,7 +11,9 @@
 @import './drink-item.css';
 @import './forms.css';
 @import './radio-button.css';
+@import './buttons.css';
 @import './toast.css';
+@import './collapsible-drawer.css';
 @import './drink-tags.css';
 @import './ingredient-list.css';
 @import './drink-substitutions.css';
@@ -19,19 +21,6 @@
 @import './footer.css';
 
 /* TODO: clean up & consolidate */
-.button {
-  padding: var(--input-padding);
-  border: 1px solid var(--brand-primary);
-  border-radius: var(--border-radius);
-  background-color: var(--gray-dark);
-  color: var(--brand-primary);
-  font-weight: 400;
-  text-decoration: none;
-}
-
-.button:hover {
-  color: var(--white);
-}
 
 .footnote {
   padding-top: 1em;

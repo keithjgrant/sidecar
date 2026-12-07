@@ -5,9 +5,6 @@
 
   & label {
     text-box: trim-both cap alphabetic;
-  }
-
-  & label:not(:first-child) {
     margin-block-end: calc((var(--space-md) - var(--space-sm)) * -1);
   }
 
