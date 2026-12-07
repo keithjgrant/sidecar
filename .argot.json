@@ -1,0 +1,8 @@
+{
+  "processor": {
+    "source": "./src/styles/index.css",
+    "destination": "./src/styles/generated/styles.css",
+    "lintConfig": "./stylelint.config.js",
+    "minify": true
+  }
+}

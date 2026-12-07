@@ -12,10 +12,10 @@ const PreviewLink = styled(Link)`
   --heading-size: 1rem;
   display: flex;
   align-items: start;
-  gap: var(--space-lg);
+  gap: var(--space-md);
   height: 100%;
   border: 1px solid var(--border-color);
-  background: var(--bg-card);
+  background: var(--bg-main);
   color: inherit;
   text-decoration: none;
 
@@ -50,6 +50,10 @@ const DrinkName = styled.div`
   font-size: var(--font-size-lg);
   font-family: var(--font-display);
   text-box: trim-both cap alphabetic;
+
+  @media (width >= 560px) {
+    font-size: var(--font-size-xl);
+  }
 `;
 
 const TagPreview = styled.ul`
@@ -57,8 +61,8 @@ const TagPreview = styled.ul`
   padding-inline-start: unset;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-md);
-  color: var(--text-accent);
+  gap: var(--space-sm);
+  color: var(--text-interactive);
   font-size: var(--font-size-sm);
 
   & > li {
@@ -73,7 +77,7 @@ export interface DrinkItemProps {
 }
 
 const LIST_TAG_KINDS = ['spirit', 'liqueur', 'amaro', 'vermouth', 'citrus'];
-export default function DrinkItem({ drink, image }: DrinkItemProps) {
+export default function DrinkItem({ drink }: DrinkItemProps) {
   // console.log(drink);
   const tags = (drink.tags ?? []).filter((tag) => {
     if (!LIST_TAG_KINDS.includes(getTagKind(tag))) {

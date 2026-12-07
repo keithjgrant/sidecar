@@ -1,7 +1,5 @@
 import React from 'react';
-import { Link } from 'gatsby';
 import styled from 'styled-components';
-import Card from '../../components/Card';
 import BarCatalogGroup from './BarCatalogGroup';
 import TextButton from './TextButton';
 import {
@@ -34,7 +32,7 @@ export default function BarInventory({
   onClearGroup,
 }: BarInventoryProps) {
   return (
-    <Card>
+    <div className="card">
       <PageActions>
         <TextButton type="button" onClick={onSelectAll}>
           Select all
@@ -57,6 +55,6 @@ export default function BarInventory({
         Common bar staples (ice, garnishes) and recipe-specific homemade syrups
         aren’t tracked and are assumed available.
       </p>
-    </Card>
+    </div>
   );
 }

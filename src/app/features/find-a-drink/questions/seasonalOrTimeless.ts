@@ -33,9 +33,12 @@ function getCurrentSeason(): Season {
   let season: Season;
 
   // Northern hemisphere seasons
-  if (month >= 2 && month <= 4) season = 'spring'; // Mar, Apr, May
-  else if (month >= 5 && month <= 7) season = 'summer'; // Jun, Jul, Aug
-  else if (month >= 8 && month <= 10) season = 'fall'; // Sep, Oct, Nov
+  if (month >= 2 && month <= 4)
+    season = 'spring'; // Mar, Apr, May
+  else if (month >= 5 && month <= 7)
+    season = 'summer'; // Jun, Jul, Aug
+  else if (month >= 8 && month <= 10)
+    season = 'fall'; // Sep, Oct, Nov
   else season = 'winter'; // Dec, Jan, Feb
 
   // Flip seasons for southern hemisphere
@@ -70,8 +73,7 @@ function scoreDrink(drink: DecideDrink, answer: string): number {
     throw new Error(`No drink given ${drink}`);
   }
 
-  let score = 0;
-
+  let score;
   if (answer === 'timeless') {
     score = getTimelessScore(drink);
   } else {
@@ -80,7 +82,6 @@ function scoreDrink(drink: DecideDrink, answer: string): number {
 
   return Math.max(-5, Math.min(5, score));
 }
-
 
 function getTimelessScore(drink: DecideDrink): number {
   let score = 0;

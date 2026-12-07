@@ -5,8 +5,12 @@
 @import './homescreen.css';
 @import './home-links.css';
 @import './drink-card.css';
+@import './card.css';
 @import './card-tabs.css';
 @import './favorite-button.css';
+@import './drink-item.css';
+@import './forms.css';
+@import './radio-button.css';
 @import './toast.css';
 @import './drink-tags.css';
 @import './ingredient-list.css';
@@ -14,25 +18,26 @@
 @import './bar-filter-notice.css';
 @import './footer.css';
 
-@layer modules {
-  .button {
-    padding: var(--input-padding);
-    border: 1px solid var(--brand-primary);
-    border-radius: var(--border-radius);
-    background-color: var(--gray-dark);
-    color: var(--brand-primary);
-    font-weight: 400;
-    text-decoration: none;
-  }
-  .button:hover {
-    color: var(--white);
-  }
+/* TODO: clean up & consolidate */
+.button {
+  padding: var(--input-padding);
+  border: 1px solid var(--brand-primary);
+  border-radius: var(--border-radius);
+  background-color: var(--gray-dark);
+  color: var(--brand-primary);
+  font-weight: 400;
+  text-decoration: none;
+}
 
-  .footnote {
-    padding-top: 1em;
-    color: var(--gray-7);
-  }
-  .footnote a {
-    color: inherit;
-  }
+.button:hover {
+  color: var(--white);
+}
+
+.footnote {
+  padding-top: 1em;
+  color: var(--gray-7);
+}
+
+.footnote a {
+  color: inherit;
 }

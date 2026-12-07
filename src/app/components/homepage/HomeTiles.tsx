@@ -13,13 +13,6 @@ import NavBottles from '../svg/NavBottles';
 
 const nbsp = '\u00A0';
 
-const Card = styled.div`
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--gray-dark);
-`;
-
 const CardBoxDark = styled.div`
   background-color: var(--gray-dark);
 
@@ -101,21 +94,8 @@ interface HomeTilesProps {
   >;
 }
 
-const FullWidthLink = styled(Link)`
-  grid-column: 1 / 3;
-  border-bottom: 1px solid var(--card-border);
-`;
-
 const BorderLeftLink = styled(Link)`
   border-left: 1px solid var(--card-border);
-`;
-
-const SplitRowLink = styled(Link)`
-  border-bottom: 1px solid var(--card-border);
-`;
-
-const SplitRowBorderLeftLink = styled(BorderLeftLink)`
-  border-bottom: 1px solid var(--card-border);
 `;
 
 export default function HomeTiles({
@@ -157,18 +137,6 @@ export default function HomeTiles({
           </Link>
         </div>
       </div>
-      <CardBoxDark>
-        <MainLinks
-          style={{ gridTemplateRows: '2fr 1fr 1fr', minHeight: '40vh' }}
-        >
-          <FullWidthLink to="/drinks">Browse Drinks</FullWidthLink>
-          <FullWidthLink to="/tags">Tags</FullWidthLink>
-          <SplitRowLink to="/my-bar">My Bar</SplitRowLink>
-          <SplitRowBorderLeftLink to="/favorites">
-            My Favorites
-          </SplitRowBorderLeftLink>
-        </MainLinks>
-      </CardBoxDark>
       <CardBoxDark>
         <FeaturedBottleTile imageMap={bottleImageMap} />
       </CardBoxDark>

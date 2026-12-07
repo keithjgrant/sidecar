@@ -14,6 +14,7 @@ export default function Info({ title }: InfoProps) {
       viewBox="0 0 512 512"
       preserveAspectRatio="xMidYMid meet"
     >
+      {title ? <title>{title}</title> : null}
       <g
         transform="translate(0,512) scale(0.1,-0.1)"
         fill="currentColor"

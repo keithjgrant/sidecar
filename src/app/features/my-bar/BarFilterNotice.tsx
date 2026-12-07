@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'gatsby';
-import styled from 'styled-components';
 import Bottles from '../../components/svg/Bottles';
 import { hrefWithParam } from '../../lib/qs';
 import { UNFILTERED_PARAM } from './myBarUtils';

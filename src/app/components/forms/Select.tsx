@@ -54,7 +54,6 @@ interface SelectProps {
 
 export default function Select({
   id,
-  name,
   className,
   value,
   options,

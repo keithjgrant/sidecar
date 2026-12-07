@@ -19,7 +19,7 @@ interface DrinkCardProps {
   };
 }
 
-export default function DrinkCard({ drink, imageData }: DrinkCardProps) {
+export default function DrinkCard({ drink }: DrinkCardProps) {
   const drinkName = drink.path.replace('/drinks/', '');
 
   return (

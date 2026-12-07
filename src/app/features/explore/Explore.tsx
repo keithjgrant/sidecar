@@ -1,14 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'gatsby';
 import styled from 'styled-components';
-import Card from '../../components/Card';
 import CollapseToggle from '../../components/CollapseToggle';
-import {
-  GridForm,
-  GridFormLabel,
-  ButtonGroup,
-  TextInput,
-} from '../../components/forms';
+import { ButtonGroup } from '../../components/forms';
 import CollapsibleSection from '../../components/CollapsibleSection';
 import DrinkList from '../../components/DrinkList';
 import { getParams, setParam } from '../../lib/qs';
@@ -75,26 +69,27 @@ export default function Explore({ drinks, imageMap }: ExploreProps) {
           </Controls>
         )}
       >
-        <Card style={{ marginRight: ALPHA_INDEX_GUTTER }}>
-          <GridForm
+        <div className="card" style={{ marginRight: ALPHA_INDEX_GUTTER }}>
+          <form
+            className="grid-form"
             onSubmit={(event) => {
               event.preventDefault();
             }}
           >
-            <GridFormLabel props={{ htmlFor: 'drink-search' }}>
-              Search
-            </GridFormLabel>
-            <TextInput
+            <label htmlFor="drink-search">Search</label>
+            <input
               id="drink-search"
+              className="text-input"
+              type="search"
               name="q"
               value={query}
               placeholder="Filter by name"
-              onChange={(value) => {
-                setQuery(value);
-                setParam('q', value);
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setParam('q', e.target.value);
               }}
             />
-            <GridFormLabel>Base Spirit</GridFormLabel>
+            <label>Base Spirit</label>
             <ButtonGroup
               name="base"
               value={base}
@@ -104,7 +99,7 @@ export default function Explore({ drinks, imageMap }: ExploreProps) {
                 setParam('base', value);
               }}
             />
-            <GridFormLabel>Drink family</GridFormLabel>
+            <label>Drink family</label>
             <ButtonGroup
               name="family"
               value={family}
@@ -122,8 +117,8 @@ export default function Explore({ drinks, imageMap }: ExploreProps) {
                 setParam('family', value);
               }}
             />
-          </GridForm>
-        </Card>
+          </form>
+        </div>
       </CollapsibleSection>
       <BarFilterNotice
         active={isFiltering}

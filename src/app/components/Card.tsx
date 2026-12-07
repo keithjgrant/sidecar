@@ -5,7 +5,7 @@ const Card = styled.div`
   border-radius: var(--border-radius);
   padding: 1rem;
   margin-bottom: 1.2rem;
-  color: var(--gray-8);
+  color: var(--text-secondary);
 
   & > * {
     margin: 0;

@@ -1,7 +1,6 @@
 import React, { useRef } from 'react';
 import { Link } from 'gatsby';
 import { useLocation } from '@gatsbyjs/reach-router';
-import styled, { css } from 'styled-components';
 import NavDrink from '../svg/NavDrink';
 import NavCompass from '../svg/NavCompass';
 import NavTag from '../svg/NavTag';
@@ -9,9 +8,6 @@ import NavBottles from '../svg/NavBottles';
 import NavStar from '../svg/NavStar';
 import NavHamburger from '../svg/NavHamburger';
 import useCollapsibleNav from './useCollapsibleNav';
-
-/* FAB - Floating action button */
-const FabButton = styled.button<{ $visible: boolean }>``;
 
 const links = [
   { to: '/drinks', label: 'Drinks', Icon: NavDrink },

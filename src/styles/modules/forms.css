@@ -1,0 +1,39 @@
+.grid-form {
+  display: grid;
+  gap: var(--space-md);
+  align-items: baseline;
+
+  & label {
+    text-box: trim-both cap alphabetic;
+  }
+
+  & label:not(:first-child) {
+    margin-block-end: calc((var(--space-md) - var(--space-sm)) * -1);
+  }
+
+  @media (width >= 650px) {
+    grid-template-columns: min-content auto;
+
+    & label {
+      text-align: end;
+    }
+  }
+}
+
+.text-input {
+  max-inline-size: 20em;
+  outline: 0;
+  color: var(--text-secondary);
+
+  &:hover {
+    color: var(--text-primary);
+  }
+
+  &:focus {
+    outline: 1px solid var(--focus-ring);
+  }
+
+  &::placeholder {
+    color: var(--text-subtle);
+  }
+}

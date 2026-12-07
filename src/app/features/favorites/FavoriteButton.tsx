@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Link } from 'gatsby';
-import styled from 'styled-components';
 import Toast from '../../components/Toast';
 import Star from '../../components/svg/Star';
 import { useFavorite } from '../../storage/favorites';
