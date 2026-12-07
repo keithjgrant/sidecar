@@ -17,6 +17,7 @@
     "argot": "argot",
     "eslint": "eslint src",
     "tsc": "tsc --noEmit",
+    "prettier": "prettier",
     "test": "vitest",
     "test:run": "vitest run"
   },
