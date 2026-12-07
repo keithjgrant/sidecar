@@ -1,7 +1,5 @@
 import React from 'react';
-import { Link } from 'gatsby';
 import styled from 'styled-components';
-import Card from '../../components/Card';
 import BarCatalogGroup from './BarCatalogGroup';
 import TextButton from './TextButton';
 import {

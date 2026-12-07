@@ -1,5 +1,4 @@
-import React, { useContext, useRef } from 'react';
-import styled from 'styled-components';
+import React, { useRef } from 'react';
 import CaretLeft from '../svg/CaretLeft';
 import { long } from '../../lib/haptic';
 

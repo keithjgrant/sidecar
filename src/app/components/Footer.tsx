@@ -7,7 +7,7 @@ interface FooterProps {
   className?: string;
 }
 
-export default function Footer({ content, className }: FooterProps) {
+export default function Footer({ content }: FooterProps) {
   return (
     <footer className="page-footer prose">
       <p>

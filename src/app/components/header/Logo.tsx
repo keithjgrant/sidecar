@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'gatsby';
 import styled from 'styled-components';
-import LogoSvg from './LogoSvg';
 
 const LogoLink = styled(Link)`
   display: block;

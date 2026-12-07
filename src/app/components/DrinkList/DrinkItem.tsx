@@ -77,7 +77,7 @@ export interface DrinkItemProps {
 }
 
 const LIST_TAG_KINDS = ['spirit', 'liqueur', 'amaro', 'vermouth', 'citrus'];
-export default function DrinkItem({ drink, image }: DrinkItemProps) {
+export default function DrinkItem({ drink }: DrinkItemProps) {
   // console.log(drink);
   const tags = (drink.tags ?? []).filter((tag) => {
     if (!LIST_TAG_KINDS.includes(getTagKind(tag))) {
