@@ -3,16 +3,46 @@
   gap: var(--space-md);
   align-items: baseline;
 
-  & label {
-    text-box: trim-both cap alphabetic;
-    margin-block-end: calc((var(--space-md) - var(--space-sm)) * -1);
-  }
-
   @media (width >= 650px) {
     grid-template-columns: min-content auto;
 
     & label {
       text-align: end;
+      min-inline-size: max-content;
+    }
+
+    & .form-group {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: span 2;
+    }
+  }
+}
+
+.form {
+  display: grid;
+  gap: var(--space-md);
+  align-items: baseline;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+
+  & label {
+    text-box: trim-both cap alphabetic;
+    padding-block-start: 2px; /* fix over-trimmed Josefin Sans */
+    color: var(--text-secondary);
+    font-weight: var(--font-weight-medium);
+  }
+
+  @media (width >= 650px) {
+    flex-direction: row;
+    align-items: baseline;
+
+    & label {
+      flex: 0 0 16em;
     }
   }
 }
@@ -40,6 +70,7 @@
   display: flex;
   padding-inline-start: 2em;
   cursor: pointer;
+  font-weight: var(--font-weight-normal) !important;
 
   & input[type="checkbox"] {
     background: var(--bg-inset);
@@ -78,5 +109,29 @@
       height: 15px;
       transform: rotate(40deg);
     }
+  }
+}
+
+.form-help {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.form-info-button {
+  border: 0;
+  color: var(--text-subtle);
+  background-color: transparent;
+  cursor: pointer;
+
+  & svg {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.1em;
+  }
+
+  &:hover {
+    color: var(--text-secondary);
+    background-color: transparent;
   }
 }

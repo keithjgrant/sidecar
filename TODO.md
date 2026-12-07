@@ -6,3 +6,4 @@ Redesign TODO
 - Node to v24
 - fix toast message hidden behind title bar
 - add prettier to ci checks
+- verify correct font weights are imported; no synthetic bold, italic

@@ -1,8 +1,8 @@
 :root {
   /* color — text */
-  --text-primary: var(--gray-3);
-  --text-secondary: var(--gray-5);
-  --text-subtle: var(--gray-9);
+  --text-primary: var(--gray-1);
+  --text-secondary: var(--gray-4);
+  --text-subtle: var(--gray-6);
   --text-interactive: var(--orange-5);
   --text-interactive-hover: var(--orange-3);
   --text-interactive-active: var(--indigo-5);
@@ -18,8 +18,8 @@
   --text-inverse: var(--gray-14);
 
   /* color — surfaces */
-  --bg-body: var(--gray-12);
-  --bg-main: var(--gray-12);
+  --bg-body: var(--gray-12-5);
+  --bg-main: var(--gray-12-5);
   --bg-inset: var(--gray-13);
   --bg-raised: var(--gray-11);
 
@@ -53,15 +53,16 @@
   --font-display: var(--font-serif);
   --font-mono: ;
 
-  --font-size-xs: ;
-  --font-size-sm: 0.8rem;
+  --font-size-xs: 0.8rem;
+  --font-size-sm: 0.9rem;
   --font-size-md: 1rem;
   --font-size-lg: 1.2rem;
   --font-size-xl: 1.8rem;
   --font-size-xxl: 2.6rem;
 
   --font-weight-light: 300;
-  --font-weight-normal: 400;
+  --font-weight-normal: 300;
+  --font-weight-medium: 400;
   --font-weight-bold: 600;
 
   --line-height-normal: 1.5;

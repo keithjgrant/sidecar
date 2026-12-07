@@ -39,7 +39,7 @@
     }
   }
 
-  &[data-collapsed='true'] {
+  &[data-collapsed="true"] {
     background-color: transparent;
     border-color: transparent;
     pointer-events: none;

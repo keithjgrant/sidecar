@@ -11,7 +11,7 @@ body {
   margin: unset;
   color: var(--text-primary);
   background-color: var(--bg-body);
-  background-image: url('/images/paisley-left.svg');
+  background-image: url("/images/paisley-left.svg");
   background-size: 300px;
   background-position: left calc(100vh - 515px);
   background-repeat: no-repeat;
@@ -30,7 +30,7 @@ body {
 
 a:any-link {
   color: var(--text-interactive);
-  font-weight: 400;
+  font-weight: var(--font-weight-normal);
   transition: color 0.2s linear;
 }
 
@@ -46,9 +46,9 @@ a:active {
 h1,
 h2,
 h3 {
-  color: var(--gray-4);
+  color: var(--text-primary);
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--font-weight-normal);
   line-height: var(--line-height-tight);
 }
 
@@ -64,14 +64,14 @@ label:hover {
 
 select,
 option,
-input[type='checkbox'],
-input[type='radio'],
+input[type="checkbox"],
+input[type="radio"],
 button {
   cursor: pointer;
 }
 
-input[type='text'],
-input[type='search'],
+input[type="text"],
+input[type="search"],
 textarea,
 select {
   padding: var(--space-xxs) var(--space-xs);

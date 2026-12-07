@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { useStaticQuery, graphql } from 'gatsby';
 import '@fontsource/eb-garamond';
 import '@fontsource/josefin-sans/300.css';
+import '@fontsource/josefin-sans/400.css';
 import '@fontsource/josefin-sans/600.css';
 
 interface MetaTag {

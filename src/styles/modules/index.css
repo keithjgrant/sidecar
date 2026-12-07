@@ -1,24 +1,25 @@
-@import './typography.css';
-@import './desktop-header.css';
-@import './page-title.css';
-@import './mobile-nav.css';
-@import './homescreen.css';
-@import './home-links.css';
-@import './drink-card.css';
-@import './card.css';
-@import './card-tabs.css';
-@import './favorite-button.css';
-@import './drink-item.css';
-@import './forms.css';
-@import './radio-button.css';
-@import './buttons.css';
-@import './toast.css';
-@import './collapsible-drawer.css';
-@import './drink-tags.css';
-@import './ingredient-list.css';
-@import './drink-substitutions.css';
-@import './bar-filter-notice.css';
-@import './footer.css';
+@import "./typography.css";
+@import "./desktop-header.css";
+@import "./page-title.css";
+@import "./mobile-nav.css";
+@import "./homescreen.css";
+@import "./home-links.css";
+@import "./drink-card.css";
+@import "./card.css";
+@import "./card-tabs.css";
+@import "./favorite-button.css";
+@import "./drink-item.css";
+@import "./forms.css";
+@import "./radio-button.css";
+@import "./buttons.css";
+@import "./toast.css";
+@import "./collapsible-drawer.css";
+@import "./drink-tags.css";
+@import "./ingredient-list.css";
+@import "./drink-substitutions.css";
+@import "./bar-filter-notice.css";
+@import "./bar-settings.css";
+@import "./footer.css";
 
 /* TODO: clean up & consolidate */
 

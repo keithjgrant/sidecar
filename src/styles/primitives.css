@@ -19,6 +19,7 @@
   --gray-10: oklch(49% 0.012 63.3deg);
   --gray-11: oklch(42% 0.011 63.3deg);
   --gray-12: oklch(35% 0.009 63.3deg);
+  --gray-12-5: oklch(32% 0.009 63.3deg);
   --gray-13: oklch(27% 0.008 63.3deg);
   --gray-14: oklch(20% 0.006 63.3deg);
   --gray-15: oklch(16% 0.004 63.3deg);
@@ -76,6 +77,6 @@
   --cyan-16: oklch(10.2% 0.024 217deg);
 
   /* https://fontalternatives.com/pairings/eb-garamond-and-josefin-sans/ */
-  --font-serif: 'EB Garamond', serif;
-  --font-sans-serif: 'Josefin Sans', sans-serif;
+  --font-serif: "EB Garamond", serif;
+  --font-sans-serif: "Josefin Sans", sans-serif;
 }

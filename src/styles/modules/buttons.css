@@ -1,10 +1,10 @@
 .button {
-  padding: var(--space-xs) var(--space-sm);
+  padding: var(--space-sm) var(--space-sm);
   border: 1px solid var(--border-brand);
   border-radius: var(--border-radius-sm);
   background-color: var(--bg-inset);
   color: var(--text-brand);
-  font-weight: 400;
+  font-weight: var(--font-weight-medium);
   text-decoration: none;
   text-box: trim-both cap alphabetic;
 }
@@ -18,9 +18,9 @@
   padding-right: 1.8em !important;
 
   &::after {
-    content: '';
+    content: "";
     position: absolute;
-    top: 0.5em;
+    top: calc(50% - 0.2em);
     right: 0.5em;
     border: 0.3em solid transparent;
     border-left-color: currentcolor;
@@ -28,7 +28,7 @@
     transition: rotate 0.2s var(--ease-out);
   }
 
-  &[aria-expanded='true'] {
+  &[aria-expanded="true"] {
     &::after {
       rotate: 90deg;
     }

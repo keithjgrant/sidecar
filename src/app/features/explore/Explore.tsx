@@ -73,54 +73,63 @@ export default function Explore({ drinks, imageMap }: ExploreProps) {
           </Controls>
         )}
       >
-        <div className="card" style={{ marginRight: ALPHA_INDEX_GUTTER }}>
+        <div
+          className="card card--inset"
+          style={{ marginRight: ALPHA_INDEX_GUTTER }}
+        >
           <form
             className="grid-form"
             onSubmit={(event) => {
               event.preventDefault();
             }}
           >
-            <label htmlFor="drink-search">Search</label>
-            <input
-              id="drink-search"
-              className="text-input"
-              type="search"
-              name="q"
-              value={query}
-              placeholder="Filter by name"
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setParam('q', e.target.value);
-              }}
-            />
-            <label>Base Spirit</label>
-            <ButtonGroup
-              name="base"
-              value={base}
-              options={['all', ...BASE_SPIRITS]}
-              onChange={(value) => {
-                setBase(value);
-                setParam('base', value);
-              }}
-            />
-            <label>Drink family</label>
-            <ButtonGroup
-              name="family"
-              value={family}
-              options={[
-                'all',
-                'sour',
-                'sidecar',
-                'old fashioned',
-                'martini',
-                'highball',
-                'flip',
-              ]}
-              onChange={(value) => {
-                setFamily(value);
-                setParam('family', value);
-              }}
-            />
+            <div className="form-group">
+              <label htmlFor="drink-search">Search</label>
+              <input
+                id="drink-search"
+                className="text-input"
+                type="search"
+                name="q"
+                value={query}
+                placeholder="Filter by name"
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setParam('q', e.target.value);
+                }}
+              />
+            </div>
+            <div className="form-group">
+              <label>Base Spirit</label>
+              <ButtonGroup
+                name="base"
+                value={base}
+                options={['all', ...BASE_SPIRITS]}
+                onChange={(value) => {
+                  setBase(value);
+                  setParam('base', value);
+                }}
+              />
+            </div>
+            <div className="form-group">
+              <label>Drink family</label>
+              <ButtonGroup
+                name="family"
+                value={family}
+                options={[
+                  'all',
+                  'sour',
+                  'sidecar',
+                  'old fashioned',
+                  'martini',
+                  'highball',
+                  'flip',
+                ]}
+                onChange={(value) => {
+                  setFamily(value);
+                  setParam('family', value);
+                }}
+              />
+            </div>
           </form>
         </div>
       </CollapsibleSection>

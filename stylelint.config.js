@@ -1,7 +1,7 @@
 import { colorContrast } from 'argot-css/stylelint';
 
 export default {
-  extends: ['argot-css/stylelint-default'],
+  // extends: ['argot-css/stylelint-default'],
   extends: ['stylelint-config-standard'],
   plugins: ['stylelint-value-no-unknown-custom-properties', colorContrast],
   rules: {
@@ -31,5 +31,6 @@ export default {
           `Expected class selector "${selector}" to match BEM standards`,
       },
     ],
+    'no-invalid-position-at-import-rule': null,
   },
 };
