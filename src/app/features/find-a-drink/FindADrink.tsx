@@ -16,8 +16,11 @@ interface FindADrinkProps {
 export default function FindADrink({ drinks, imageMap }: FindADrinkProps) {
   const questions = useQuestions();
   const [answers, setAnswers] = useState<string[]>([]);
-  const { drinks: candidateDrinks, isFiltering, isUnfilteredView } =
-    useBarFilteredDrinks(drinks, FILTER_DRINKS);
+  const {
+    drinks: candidateDrinks,
+    isFiltering,
+    isUnfilteredView,
+  } = useBarFilteredDrinks(drinks, FILTER_DRINKS);
 
   const handleAnswer = (i: number) => {
     return (answer: string) => {
@@ -29,7 +32,7 @@ export default function FindADrink({ drinks, imageMap }: FindADrinkProps) {
   };
 
   return (
-    <div>
+    <div className="stack">
       <p>Are you in the mood for something...</p>
       {questions.map((question, i) =>
         answers.length >= i ? (

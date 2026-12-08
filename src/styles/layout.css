@@ -3,11 +3,11 @@
   flex-direction: column;
   gap: var(--_stack-gap, var(--space-md));
 
-  &[data-gap="xs"] {
+  &[data-stack-gap="xs"] {
     --_stack-gap: var(--space-xs);
   }
 
-  &[data-gap="sm"] {
+  &[data-stack-gap="sm"] {
     --_stack-gap: var(--space-sm);
   }
 }

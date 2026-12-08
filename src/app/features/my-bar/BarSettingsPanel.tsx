@@ -46,7 +46,7 @@ export default function BarSettingsPanel({
               When enabled, Sidecar will filter drinks to those you can make
               with the bottles selected below.
             </InfoToggle>
-            <div className="stack" data-gap="xs">
+            <div className="stack" data-stack-gap="xs">
               <Checkbox
                 id="bar-filter-drinks"
                 checked={settings.filterDrinksByBar}

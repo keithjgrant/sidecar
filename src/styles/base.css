@@ -79,6 +79,10 @@ select {
   border: 1px solid var(--border-brand);
 }
 
+button {
+  background-color: var(--bg-raised);
+}
+
 svg {
   fill: currentcolor;
   height: 1em;

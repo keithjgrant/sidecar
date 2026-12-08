@@ -34,3 +34,39 @@
     }
   }
 }
+
+.selection-buttons {
+  display: flex;
+  gap: 2px;
+  --_corner-radius: var(--border-radius-sm);
+
+  & > button {
+    padding: var(--space-md);
+    border: 1px solid var(--border-color-subtle);
+    border-radius: 0;
+    color: var(--text-secondary);
+    box-shadow: var(--box-shadow);
+    flex: 1 0 0;
+
+    &:first-child {
+      border-start-start-radius: var(--_corner-radius);
+      border-end-start-radius: var(--_corner-radius);
+    }
+
+    &:last-child {
+      border-start-end-radius: var(--_corner-radius);
+      border-end-end-radius: var(--_corner-radius);
+    }
+
+    &:hover {
+      color: var(--text-interactive);
+      box-shadow: none;
+    }
+
+    &[aria-pressed="true"] {
+      color: var(--text-interactive);
+      background-color: color-mix(var(--bg-raised), var(--bg-main));
+      box-shadow: none;
+    }
+  }
+}
