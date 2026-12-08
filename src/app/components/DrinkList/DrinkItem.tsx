@@ -1,76 +1,11 @@
 import React from 'react';
 import { Link } from 'gatsby';
-import styled from 'styled-components';
 import type { Drink } from '../../types';
 import type { IGatsbyImageData } from 'gatsby-plugin-image';
 import { getTagKind } from '../../config/tagTaxonomy';
 import { SPIRIT_PARENTS, LIQUEUR_PARENTS } from '../../config/barConfig';
 import glasses from '../svg/glasses';
 
-const PreviewLink = styled(Link)`
-  --thumbnail-size: 3em;
-  --heading-size: 1rem;
-  display: flex;
-  align-items: start;
-  gap: var(--space-md);
-  height: 100%;
-  border: 1px solid var(--border-color);
-  background: var(--bg-main);
-  color: inherit;
-  text-decoration: none;
-
-  &:hover {
-    color: var(--white);
-  }
-
-  &:focus {
-    z-index: 1;
-  }
-
-  img,
-  .svg-wrapper {
-    display: block;
-    width: var(--thumbnail-size);
-    height: var(--thumbnail-size);
-    object-fit: cover;
-
-    svg {
-      height: 100%;
-      padding: 1em;
-    }
-  }
-
-  @media (min-width: 30em) {
-    --thumbnail-size: 6em;
-    --heading-size: 1.2rem;
-  }
-`;
-
-const DrinkName = styled.div`
-  font-size: var(--font-size-lg);
-  font-family: var(--font-display);
-  text-box: trim-both cap alphabetic;
-
-  @media (width >= 560px) {
-    font-size: var(--font-size-xl);
-  }
-`;
-
-const TagPreview = styled.ul`
-  list-style: none;
-  padding-inline-start: unset;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-  color: var(--text-interactive);
-  font-size: var(--font-size-sm);
-
-  & > li {
-    border-radius: var(--border-radius-sm);
-    padding: 0 var(--space-xxs);
-    text-box: trim-both cap alphabetic;
-  }
-`;
 export interface DrinkItemProps {
   drink: Drink;
   image?: { gatsbyImageData: IGatsbyImageData };
@@ -98,17 +33,17 @@ export default function DrinkItem({ drink }: DrinkItemProps) {
 
   return (
     <li>
-      <PreviewLink key={drink.basename} to={drink.path} className="container">
+      <Link key={drink.basename} to={drink.path} className="drink-item">
         <GlassSvg />
         <div className="stack">
-          <DrinkName>{drink.title}</DrinkName>
-          <TagPreview>
+          <div className="drink-item__name">{drink.title}</div>
+          <ul className="tag-preview">
             {tags.map((tag) => (
               <li key={tag}>{tag.replaceAll('-', ' ')}</li>
             ))}
-          </TagPreview>
+          </ul>
         </div>
-      </PreviewLink>
+      </Link>
     </li>
   );
 }

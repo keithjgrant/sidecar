@@ -17,7 +17,7 @@
     background: transparent;
     color: var(--_tag-color);
     font-size: var(--font-size-sm);
-    border-radius: var(--border-radius);
+    border-radius: var(--border-radius-md);
     border: 1px solid var(--_tag-color);
     text-decoration: none;
     cursor: pointer;
@@ -27,29 +27,29 @@
     }
   }
 
-  & [data-tag-type='other'] {
+  & [data-tag-type="other"] {
     --_tag-color: var(--text-brand-secondary);
   }
 
-  & [data-tag-type='spirit'],
-  & [data-tag-type='liqueur'],
-  & [data-tag-type='amaro'] {
+  & [data-tag-type="spirit"],
+  & [data-tag-type="liqueur"],
+  & [data-tag-type="amaro"] {
     --_tag-color: var(--text-brand);
 
-    ~ li[data-tag-type='other'] {
+    ~ li[data-tag-type="other"] {
       --_tag-color: var(--text-secondary);
     }
   }
 
-  & [data-tag-type='syrup'],
-  & [data-tag-type='flavor'],
-  & [data-tag-type='citrus'] {
+  & [data-tag-type="syrup"],
+  & [data-tag-type="flavor"],
+  & [data-tag-type="citrus"] {
     --_tag-color: var(--text-brand-tertiary);
   }
 }
 
-.drink--tags__toggle {
-  border-radius: 3px;
+.drink-tags__toggle {
+  border-radius: var(--border-radius-sm);
   padding: var(--space-xxs) var(--space-xs);
   color: var(--text-secondary);
 }

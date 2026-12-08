@@ -3,15 +3,11 @@
   margin: 0 0.2rem;
   line-height: 1.2;
 
-  @media (min-width: 400px) {
-    /* margin: 0 1em 1em; */
-  }
-
-  @media (min-width: 480px) {
+  @media (width >= 480px) {
     margin: 3rem 1rem;
   }
 
-  @media (min-width: 640px) {
+  @media (width >= 640px) {
     display: flex;
     margin-inline: auto;
   }
@@ -31,11 +27,11 @@
   );
   box-shadow: var(--box-shadow);
 
-  @media (min-width: 30em) {
+  @media (width >= 30em) {
     padding: 1em 1em 1em 2em;
   }
 
-  @media (min-width: 40em) {
+  @media (width >= 40em) {
     padding: 1em 2em;
   }
 }
@@ -52,13 +48,13 @@
     min-width: 0;
     margin-block-end: 0.8em;
     font-weight: normal;
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-xxl);
 
     &::after {
       position: absolute;
       bottom: -0.3em;
       left: 0;
-      content: '';
+      content: "";
       width: calc(100% - 2em);
       height: 1.5px;
       background-color: var(--bg-brand);
@@ -68,7 +64,6 @@
 
 .drink-card__icon {
   flex-shrink: 0;
-  /* flush icon to right side of drink-card header */
   margin-inline-end: calc(var(--space-xs) * -1);
 }
 
