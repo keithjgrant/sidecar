@@ -3,7 +3,6 @@ import { Link } from 'gatsby';
 import styled from 'styled-components';
 import BarFilterNotice from '../my-bar/BarFilterNotice';
 import ResultItem from './ResultItem';
-import type { ResultImageProps } from './ResultImage';
 import getWeightedRandom from './getWeightedRandom';
 import type { ScoredDrink } from './getWeightedRandom';
 import { scoreAndCutoff } from './scoreAnswers';
@@ -39,27 +38,6 @@ const EmptySection = styled.div`
   }
 `;
 
-const ResultsList = styled.ul`
-  margin: 0;
-  padding-left: 0;
-  list-style-type: none;
-
-  & > *:not(:first-child) {
-    margin-top: 0.4rem;
-  }
-
-  @media (min-width: 30em) {
-    display: grid;
-    grid-gap: 1em;
-    grid-template-columns: repeat(auto-fill, minmax(20em, 1fr));
-    min-height: 19em;
-
-    & > *:not(:first-child) {
-      margin-top: 0;
-    }
-  }
-`;
-
 const NUM_RESULTS = 3;
 
 interface ResultsProps {
@@ -75,7 +53,6 @@ export default function Results({
   drinks,
   questions,
   answers,
-  imageMap,
   isFilteringByBar = false,
   isUnfilteredView = false,
 }: ResultsProps) {
@@ -127,18 +104,11 @@ export default function Results({
         active={isFilteringByBar}
         isUnfilteredView={isUnfilteredView}
       />
-      <ResultsList>
+      <ul className="preview-list">
         {weightedSelection.map((drink) => {
-          const slug = drink.path.replace(/^\/drinks\//, '');
-          return (
-            <ResultItem
-              key={drink.path}
-              drink={drink}
-              image={imageMap[slug] as ResultImageProps['imageData']}
-            />
-          );
+          return <ResultItem key={drink.path} drink={drink} />;
         })}
-      </ResultsList>
+      </ul>
     </div>
   );
 }

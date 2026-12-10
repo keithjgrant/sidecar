@@ -10,6 +10,7 @@
   --text-brand: var(--orange-5);
   --text-brand-secondary: var(--cyan-4);
   --text-brand-tertiary: var(--indigo-5); /* not in argot */
+
   --text-success: ;
   --text-warning: ;
   --text-danger: ;
@@ -35,7 +36,7 @@
 
   /* color — borders */
   --border-color: oklch(from var(--gray-4) l c h / 0.4);
-  --border-color-subtle: ;
+  --border-color-subtle: oklch(from var(--gray-6) l c h / 0.4);
   --border-brand: var(--orange-5);
   --border-brand-secondary: var(--orange-4);
   --border-success: ;
