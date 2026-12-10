@@ -67,6 +67,7 @@
 
 .checkbox-label {
   position: relative;
+  min-block-size: 1lh;
   display: flex;
   padding-inline-start: 2em;
   cursor: pointer;
@@ -85,6 +86,7 @@
     width: 20px;
     height: 20px;
     background: var(--bg-inset);
+    border: 2px solid var(--border-color-subtle);
   }
 
   &:hover .checkbox-label__indicator {
@@ -103,11 +105,38 @@
       position: absolute;
       border: var(--bg-inset) 0 solid;
       border-width: 0 3px 3px 0;
-      top: 1px;
-      left: 6px;
+      top: -1px;
+      left: 4px;
       width: 8px;
       height: 15px;
       transform: rotate(40deg);
+    }
+  }
+
+  &
+    input[type="checkbox"][data-indeterminate="true"]
+    ~ .checkbox-label__indicator {
+    background-color: var(--bg-brand);
+
+    &::after {
+      content: "";
+      position: absolute;
+      border: 0;
+      border-bottom: var(--bg-inset) 3px dotted;
+      transform: none;
+      top: 0;
+      left: 1px;
+      height: 10px;
+      width: 14px;
+    }
+  }
+
+  &[data-align-right="true"] {
+    padding-inline: 0 2em;
+
+    & input[type="checkbox"] ~ .checkbox-label__indicator {
+      left: unset;
+      right: 0;
     }
   }
 }

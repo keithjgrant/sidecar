@@ -17,3 +17,7 @@
   color: var(--text-secondary);
   font-style: italic;
 }
+
+.text-small {
+  font-size: var(--font-size-sm);
+}

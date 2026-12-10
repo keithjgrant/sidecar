@@ -26,7 +26,7 @@
 
   --bg-gradient-raised: ;
   --bg-brand: var(--orange-5);
-  --bg-brand-secondary: ;
+  --bg-brand-secondary: var(--orange-4);
   --bg-success: ;
   --bg-warning: ;
   --bg-danger: ;

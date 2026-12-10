@@ -1,18 +1,9 @@
 import React from 'react';
-import styled from 'styled-components';
 import BarCatalogGroup from './BarCatalogGroup';
-import TextButton from './TextButton';
 import {
   BAR_CATALOG,
   type BarCatalogGroup as BarCatalogGroupType,
 } from '../../config/barConfig';
-
-const PageActions = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  margin-bottom: 1rem;
-`;
 
 interface BarInventoryProps {
   owned: Set<string>;
@@ -32,15 +23,15 @@ export default function BarInventory({
   onClearGroup,
 }: BarInventoryProps) {
   return (
-    <div className="card">
-      <PageActions>
-        <TextButton type="button" onClick={onSelectAll}>
+    <div className="card stack">
+      <div className="bar-actions">
+        <button type="button" onClick={onSelectAll}>
           Select all
-        </TextButton>
-        <TextButton type="button" onClick={onClearAll}>
+        </button>
+        <button type="button" onClick={onClearAll}>
           Clear all
-        </TextButton>
-      </PageActions>
+        </button>
+      </div>
       {BAR_CATALOG.map((group) => (
         <BarCatalogGroup
           key={group.id}
