@@ -23,8 +23,13 @@ interface CocktailThumbnailProps {
   image?: { gatsbyImageData: IGatsbyImageData };
 }
 
-export default function CocktailThumbnail({ drink, image }: CocktailThumbnailProps) {
-  const GlassSvg = glasses[drink.glass as keyof typeof glasses] || glasses.rocks;
+/* Deprecated ? */
+export default function CocktailThumbnail({
+  drink,
+  image,
+}: CocktailThumbnailProps) {
+  const GlassSvg =
+    glasses[drink.glass as keyof typeof glasses] || glasses.rocks;
 
   return (
     <ThumbnailWrapper>

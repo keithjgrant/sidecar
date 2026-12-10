@@ -1,42 +1,11 @@
 import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import { Link } from 'gatsby';
-import styled from 'styled-components';
 import BarFilterNotice from '../my-bar/BarFilterNotice';
 import ResultItem from './ResultItem';
 import getWeightedRandom from './getWeightedRandom';
 import type { ScoredDrink } from './getWeightedRandom';
 import { scoreAndCutoff } from './scoreAnswers';
 import type { DecideDrink, QuestionDef } from './types';
-
-const Header = styled.div`
-  margin-top: 1em;
-  padding-top: 1em;
-  border-top: 1px solid var(--gray-4);
-  display: flex;
-  align-items: baseline;
-
-  & > button {
-    margin-left: auto;
-  }
-
-  @media (min-width: 30em) {
-    margin-top: 3em;
-  }
-`;
-
-const EmptySection = styled.div`
-  margin: 1em 0 0;
-  padding-top: 1em;
-  border-top: 1px solid var(--gray-4);
-
-  @media (min-width: 30em) {
-    margin-top: 3em;
-  }
-
-  & > p {
-    margin: 0;
-  }
-`;
 
 const NUM_RESULTS = 3;
 
@@ -73,7 +42,7 @@ export default function Results({
 
   if (results.length === 0) {
     return (
-      <EmptySection>
+      <div className="find-drink-results stack">
         <BarFilterNotice
           active={isFilteringByBar}
           isUnfilteredView={isUnfilteredView}
@@ -88,18 +57,18 @@ export default function Results({
           ) : null}
           .
         </p>
-      </EmptySection>
+      </div>
     );
   }
 
   return (
-    <div>
-      <Header>
+    <div className="find-drink-results stack">
+      <div className="split">
         <p>Try one of these:</p>
         <button className="button" onClick={selectWeightedSelection}>
           Re-roll
         </button>
-      </Header>
+      </div>
       <BarFilterNotice
         active={isFilteringByBar}
         isUnfilteredView={isUnfilteredView}

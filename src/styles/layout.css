@@ -35,6 +35,16 @@
   list-style-type: none;
 }
 
+.split {
+  display: flex;
+  gap: var(--space-md);
+  align-items: baseline;
+
+  & > :last-child {
+    margin-inline-start: auto;
+  }
+}
+
 /* deprecated? or page-wrapper? */
 .grow-wrapper {
   display: flex;

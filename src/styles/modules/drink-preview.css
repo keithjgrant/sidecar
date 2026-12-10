@@ -1,6 +1,6 @@
 .preview-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15em, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(16em, 1fr));
   gap: var(--space-md);
   padding-inline-start: unset;
   list-style-type: none;
