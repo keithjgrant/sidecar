@@ -1,14 +1,14 @@
 .collapsible-drawer {
   display: grid;
   grid-template-rows: 0fr;
-  margin-block-start: var(--space-sm);
   transition: grid-template-rows 0.3s var(--ease-out);
 
-  &[aria-hidden='false'] {
+  &[aria-hidden="false"] {
     grid-template-rows: 1fr;
   }
 
   & > div {
+    margin-block-start: var(--space-xs);
     overflow: hidden;
   }
 }
