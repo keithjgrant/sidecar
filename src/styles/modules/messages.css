@@ -3,6 +3,7 @@
     opacity: 0;
     transform: translateY(-100%);
   }
+
   to {
     opacity: 1;
     transform: none;
@@ -14,6 +15,7 @@
     opacity: 1;
     transform: none;
   }
+
   to {
     opacity: 0;
     transform: translateY(10%);
@@ -29,7 +31,7 @@
   padding: var(--space-md) var(--space-sm);
   border: 1px solid var(--border-brand);
   background: var(--bg-raised);
-  color: var(--text-tile);
+  color: var(--text-primary);
   text-align: center;
   text-box: trim-both cap alphabetic;
   box-shadow: var(--box-shadow);
@@ -44,4 +46,11 @@
     animation: fall-out 0.5s var(--ease-out);
     opacity: 0;
   }
+}
+
+.warning {
+  border: 1px solid var(--border-brand);
+  color: var(--text-primary);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--border-radius-sm);
 }
