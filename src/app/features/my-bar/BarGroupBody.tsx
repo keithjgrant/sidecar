@@ -1,36 +1,7 @@
 import React from 'react';
-import styled from 'styled-components';
 import BarCatalogItem from './BarCatalogItem';
 import BarTagCheckbox from './BarTagCheckbox';
 import type { BarCatalogGroup } from '../../config/barConfig';
-
-const CheckboxGrid = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.55rem 1rem;
-  align-items: start;
-
-  @media (min-width: 500px) {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  @media (min-width: 800px) {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
-`;
-
-const SpiritColumns = styled.div`
-  columns: 1;
-  column-gap: 1rem;
-
-  @media (min-width: 500px) {
-    columns: 2;
-  }
-
-  @media (min-width: 800px) {
-    columns: 3;
-  }
-`;
 
 interface BarGroupBodyProps {
   group: BarCatalogGroup;
@@ -46,7 +17,7 @@ export default function BarGroupBody({
   const hasNesting = group.items.some((item) => item.children?.length);
   if (hasNesting) {
     return (
-      <SpiritColumns>
+      <div className="bar-checkbox-columns">
         {group.items.map((item) => (
           <BarCatalogItem
             key={item.tag}
@@ -55,11 +26,11 @@ export default function BarGroupBody({
             onToggle={onToggle}
           />
         ))}
-      </SpiritColumns>
+      </div>
     );
   }
   return (
-    <CheckboxGrid>
+    <div className="bar-checkbox-grid">
       {group.items.map((item) => (
         <BarTagCheckbox
           key={item.tag}
@@ -68,6 +39,6 @@ export default function BarGroupBody({
           onToggle={onToggle}
         />
       ))}
-    </CheckboxGrid>
+    </div>
   );
 }

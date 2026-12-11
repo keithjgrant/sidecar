@@ -1,9 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
-import Card from '../../components/Card';
 import {
-  GridForm,
-  GridFormLabel,
   Checkbox,
   SplitLabel,
   ButtonGroup,
@@ -72,9 +69,9 @@ export default function TenBottleBar({
 
   return (
     <>
-      <Card>
-        <GridForm>
-          <GridFormLabel>Type of vermouth</GridFormLabel>
+      <div className="card">
+        <form className="grid-form">
+          <label>Type of vermouth</label>
           <ButtonGroup
             name="vermouth"
             value={vermouth}
@@ -84,7 +81,7 @@ export default function TenBottleBar({
               setParam('vermouth', value);
             }}
           />
-          <GridFormLabel>Tenth bottle</GridFormLabel>
+          <label>Tenth bottle</label>
           <SelectStart
             id="tenth-bottle"
             options={TENTH_BOTTLE_OPTIONS}
@@ -107,8 +104,8 @@ export default function TenBottleBar({
               </SplitLabel>
             }
           />
-        </GridForm>
-      </Card>
+        </form>
+      </div>
       <DrinkList drinks={drinks} imageMap={imageMap} />
     </>
   );

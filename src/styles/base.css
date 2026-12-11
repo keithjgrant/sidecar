@@ -1,48 +1,59 @@
+/* TODO:
+  https://css-tricks.com/taming-typography-modern-css-reset/
+  https://fokus.dev/tools/uaplus/
+*/
 html {
+  color-scheme: dark light;
   min-height: 100vh;
 }
 
 body {
-  margin: 0;
-  color: var(--white);
-  background-repeat: no-repeat;
-  background-color: var(--gray-dark);
-  background-image: url(/images/paisley-left.svg);
+  margin: unset;
+  color: var(--text-primary);
+  background-color: var(--bg-body);
+  background-image: url("/images/paisley-left.svg");
   background-size: 300px;
   background-position: left calc(100vh - 515px);
   background-repeat: no-repeat;
   font-family: var(--font-body);
-  font-weight: 300;
-  line-height: 1.5;
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-normal);
   overflow-x: hidden;
 }
-@media (min-width: 600px) {
+
+@media (width >= 600px) {
   body {
     background-size: 500px;
     background-position: left calc(100vh - 880px);
   }
 }
 
-a {
-  color: var(--brand-primary);
-  font-weight: 400;
+a:any-link {
+  color: var(--text-interactive);
+  font-weight: var(--font-weight-normal);
   transition: color 0.2s linear;
-  text-decoration-color: var(--white);
 }
+
 a:hover {
-  color: var(--orange-6);
+  color: var(--text-interactive-hover);
   transition: none;
 }
+
 a:active {
-  color: var(--orange-5);
+  color: var(--text-interactive-active);
 }
 
 h1,
 h2,
 h3 {
-  color: var(--gray-4);
-  font-family: var(--font-heading);
-  font-weight: 400;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-tight);
+}
+
+p {
+  text-wrap: pretty;
 }
 
 button,
@@ -55,8 +66,29 @@ label:hover {
   user-select: none;
 }
 
+select,
+option,
+input[type="checkbox"],
+input[type="radio"],
+button {
+  cursor: pointer;
+}
+
+input[type="text"],
+input[type="search"],
+textarea,
+select {
+  padding: var(--space-xxs) var(--space-xs);
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-brand);
+}
+
+button {
+  background-color: var(--bg-raised);
+}
+
 svg {
-  fill: currentColor;
+  fill: currentcolor;
   height: 1em;
 }
 
@@ -66,31 +98,10 @@ svg {
 
 hr {
   border: 0;
-  border-top: 1px solid var(--gray-light);
+  border-top: 1px solid var(--border-color);
 }
 
-:focus {
-  outline: var(--focus-outline);
-}
-
-.button {
-  padding: var(--input-padding);
-  border: 1px solid var(--brand-primary);
-  border-radius: var(--border-radius);
-  background-color: var(--gray-dark);
-  color: var(--brand-primary);
-  font-weight: 400;
-  text-decoration: none;
-  cursor: pointer;
-}
-.button:hover {
-  color: var(--white);
-}
-
-.footnote {
-  padding-top: 1em;
-  color: var(--gray-7);
-}
-.footnote a {
-  color: inherit;
+:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 1px;
 }

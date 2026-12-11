@@ -8,7 +8,7 @@ const NotFoundPage = () => (
     <h1>Not Found</h1>
     <p>No page found at this address.</p>
     <p>
-      <Link to="/explore">Explore all drinks</Link>
+      <Link to="/drinks">Explore all drinks</Link>
     </p>
   </ArticleLayout>
 );

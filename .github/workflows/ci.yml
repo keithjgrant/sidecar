@@ -22,14 +22,17 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
       - name: Typecheck
-        run: npm run type-check
+        run: npm run tsc
+
+      - name: EsLint
+        run: npm run eslint
 
       - name: Test
         run: npm run test:run

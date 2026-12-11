@@ -1,0 +1,128 @@
+:root {
+  /* color — text */
+  --text-primary: var(--gray-1);
+  --text-secondary: var(--gray-4);
+  --text-subtle: var(--gray-6);
+  --text-interactive: var(--orange-5);
+  --text-interactive-hover: var(--orange-3);
+  --text-interactive-active: var(--indigo-5);
+
+  --text-brand: var(--orange-5);
+  --text-brand-secondary: var(--cyan-4);
+  --text-brand-tertiary: var(--indigo-5); /* not in argot */
+
+  --text-success: ;
+  --text-warning: ;
+  --text-danger: ;
+  --text-info: ;
+  --text-disabled: ;
+  --text-inverse: var(--gray-14);
+
+  /* color — surfaces */
+  --bg-body: var(--gray-12-5);
+  --bg-main: var(--gray-12-5);
+  --bg-inset: var(--gray-13);
+  --bg-raised: var(--gray-11);
+
+  --bg-gradient-raised: ;
+  --bg-brand: var(--orange-5);
+  --bg-brand-secondary: var(--orange-4);
+  --bg-success: ;
+  --bg-warning: ;
+  --bg-danger: ;
+  --bg-info: ;
+  --bg-disabled: ;
+  --bg-inverse: ;
+
+  /* color — borders */
+  --border-color: oklch(from var(--gray-4) l c h / 0.4);
+  --border-color-subtle: oklch(from var(--gray-6) l c h / 0.4);
+  --border-brand: var(--orange-5);
+  --border-brand-secondary: var(--orange-4);
+  --border-success: ;
+  --border-warning: ;
+  --border-danger: ;
+  --border-info: ;
+
+  /* color — charts */
+  --chart-color-1: var(--gray-4);
+  --chart-color-2: var(--gray-7);
+  --chart-color-3: var(--gray-10);
+
+  /* typography */
+  --font-body: var(--font-sans-serif);
+  --font-display: var(--font-serif);
+  --font-mono: ;
+
+  --font-size-xs: 0.8rem;
+  --font-size-sm: 0.9rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.4rem;
+  --font-size-xl: 1.8rem;
+  --font-size-xxl: 2.6rem;
+
+  --font-weight-light: 300;
+  --font-weight-normal: 300;
+  --font-weight-medium: 400;
+  --font-weight-bold: 600;
+
+  --line-height-normal: 1.5;
+  --line-height-tight: 1.2;
+  --letter-spacing-uppercase: ;
+
+  /* spacing */
+  --space-xxs: 0.236em;
+  --space-xs: 0.382em;
+  --space-sm: 0.618em;
+  --space-md: 1em;
+  --space-lg: 1.618em;
+  --space-xl: 2.618em;
+  --space-xxl: 4.236em;
+
+  /* borders */
+  --border-radius-sm: 5px;
+  --border-radius-md: 12px;
+  --border-radius: var(--border-radius-md); /* TODO: rename; not in argot */
+  --border-radius-lg: 24px;
+
+  /* motion */
+  --ease-in: cubic-bezier(0.32, 0, 0.67, 0);
+  --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-linear: linear;
+  --duration-fast: ;
+  --duration-normal: ;
+
+  /* layout */
+  --content-max-width: 70em;
+  --content-max-width-sm: 45em; /* not in argot */
+  --overlay-max-width: ;
+
+  --z-menu: 100;
+  --z-sticky: 110;
+  --z-fixed: 120;
+  --z-drawer: 130;
+  --z-dialog: 140;
+  --z-popover: 150;
+  --z-tooltip: 160;
+  --z-toast: 170;
+
+  /* misc */
+  --focus-ring: var(--cyan-5);
+  --box-shadow: 2px 4px 6px var(--gray-13);
+
+  /*
+    Legacy/Sidecar-specific
+  */
+
+  --footer-height: 70px;
+
+  @media (width >= 450px) {
+    --footer-height: 55px;
+  }
+
+  /* TODO: meld with -z-* vars above */
+  --z-page-title: 2;
+  --z-alpha-heading: 1;
+  --z-alpha-rail: 1;
+  --z-alpha-hud: 2;
+}

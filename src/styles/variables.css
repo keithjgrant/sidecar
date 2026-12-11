@@ -1,3 +1,4 @@
+/* UNUSED - old vars for reference */
 :root {
   --orange-hue: 29;
   --orange-4: hsl(var(--orange-hue), 80%, 40%);
@@ -27,12 +28,12 @@
 
   --border-radius: 0.3em;
 
-  --font-heading: Playfair Display, serif;
-  --font-body: Lato, sans-serif;
+  --font-heading: EB Garamond, Playfair Display, serif;
+  --font-body: Josefin Sans, Lato, sans-serif;
 
-  /* stylelint-disable unit-whitelist */
+  --font-display: var(--font-heading);
+
   --fill-height: calc(100vh - 70px);
-  /* stylelint-disable unit-whitelist */
 
   --card-bg: var(--gray-dark);
   --card-border: rgba(255, 255, 255, 0.1);

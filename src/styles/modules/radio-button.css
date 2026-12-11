@@ -1,0 +1,46 @@
+.radio-pill {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xxs) 0;
+}
+
+.radio-button {
+  --_pill-radius: var(--border-radius-sm);
+
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  padding: var(--space-sm);
+  border: 1px solid var(--border-brand-secondary);
+  border-radius: 2px;
+  outline: 0;
+  color: var(--text-primary);
+  background-color: var(--bg-raised);
+  cursor: pointer;
+  box-shadow: var(--box-shadow);
+
+  &:first-child {
+    border-top-left-radius: var(--_pill-radius);
+    border-bottom-left-radius: var(--_pill-radius);
+  }
+
+  &:last-child {
+    border-top-right-radius: var(--_pill-radius);
+    border-bottom-right-radius: var(--_pill-radius);
+  }
+
+  &:hover {
+    color: var(--text-brand);
+    box-shadow: none;
+  }
+
+  &:focus {
+    outline: 2px solid var(--focus-ring);
+  }
+
+  /* current selection */
+  &[disabled] {
+    cursor: default;
+    color: var(--text-brand);
+    background-color: var(--bg-main);
+  }
+}

@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
-import Card from '../../components/Card';
 import CollapseToggle from '../../components/CollapseToggle';
-import { GridForm, GridFormLabel, ButtonGroup, TextInput } from '../../components/forms';
+import { ButtonGroup } from '../../components/forms';
 import CollapsibleSection from '../../components/CollapsibleSection';
 import TagList from '../../components/TagList';
 import { getParams, setParam } from '../../lib/qs';
@@ -45,32 +44,37 @@ export default function TagsExplore({ tags }: TagsExploreProps) {
       <FilterBar>
         <CollapsibleSection
           startExpanded={filtersSet}
-          renderToggle={({ toggle, isExpanded }) => (
-            <CollapseToggle isExpanded={isExpanded} onClick={toggle}>
+          renderToggle={({ toggle, isExpanded, ariaControls }) => (
+            <CollapseToggle
+              isExpanded={isExpanded}
+              onClick={toggle}
+              ariaControls={ariaControls}
+            >
               Filter
             </CollapseToggle>
           )}
         >
-          <Card style={{ marginRight: ALPHA_INDEX_GUTTER }}>
-            <GridForm
+          <div className="card" style={{ marginRight: ALPHA_INDEX_GUTTER }}>
+            <form
+              className="grid-form"
               onSubmit={(event) => {
                 event.preventDefault();
               }}
             >
-              <GridFormLabel props={{ htmlFor: 'tag-search' }}>
-                Search
-              </GridFormLabel>
-              <TextInput
+              <label htmlFor="tag-search">Search</label>
+              <input
                 id="tag-search"
+                className="text-input"
+                type="search"
                 name="q"
                 value={query}
                 placeholder="Filter tags"
-                onChange={(value) => {
-                  setQuery(value);
-                  setParam('q', value);
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setParam('q', e.target.value);
                 }}
               />
-              <GridFormLabel>Kind</GridFormLabel>
+              <label>Kind</label>
               <ButtonGroup
                 name="kind"
                 value={kind}
@@ -80,8 +84,8 @@ export default function TagsExplore({ tags }: TagsExploreProps) {
                   setParam('kind', value);
                 }}
               />
-            </GridForm>
-          </Card>
+            </form>
+          </div>
         </CollapsibleSection>
       </FilterBar>
       {!filtered.length ? (
