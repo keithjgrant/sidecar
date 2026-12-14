@@ -1,6 +1,5 @@
 import React from 'react';
 import Markdown from 'react-markdown';
-// import CocktailImage from './CocktailImage'; // TODO?
 import DrinkTags from './DrinkTags';
 import ScaleIndicator from './ScaleIndicator';
 import PrepMethod from './PrepMethod';

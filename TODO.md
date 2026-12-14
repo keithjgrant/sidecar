@@ -1,8 +1,8 @@
 Redesign TODO
 
 - remove image graphql queries
-  - clean up CocktailThumbnail/CocktailImage
 - Node to v24
+- clean up Tags filter form
 - fix toast message hidden behind title bar
 - add prettier to ci checks
 - verify correct font weights are imported; no synthetic bold, italic
