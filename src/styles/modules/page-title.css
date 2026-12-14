@@ -1,19 +1,21 @@
 .page-title {
-  --__page-title-fade: 40px;
+  --_page-title-fade: 40px;
+
   display: grid;
   position: sticky;
-  z-index: var(--z-page-title);
   top: 0;
-  padding-block-end: var(--__page-title-fade);
+  z-index: var(--z-sticky);
+  padding-block-end: var(--_page-title-fade);
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: baseline;
   background-color: transparent;
   background-image: linear-gradient(
     to bottom,
-    var(--bg-body) calc(100% - var(--__page-title-fade)),
+    var(--bg-body) calc(100% - var(--_page-title-fade)),
     transparent 100%
   );
-  color: var(--brand-primary);
+  color: var(--text-primary);
+
   /* prevent fade from masking links beneath */
   pointer-events: none;
 
@@ -32,7 +34,7 @@
       font-size: var(--font-size-xxl);
       margin-block: var(--space-xl) var(--space-lg);
       text-align: center;
-      font-weight: var(--font-weight);
+      font-weight: var(--font-weight-normal);
       font-family: var(--font-display);
     }
   }

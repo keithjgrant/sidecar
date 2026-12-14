@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'gatsby';
 import styled from 'styled-components';
-import AlphaIndex, { ALPHA_INDEX_GUTTER, LetterHeading } from './AlphaIndex';
+import AlphaIndex from './AlphaIndex';
 import {
   groupByAlphaLetter,
   sectionIdForLetter,
@@ -13,10 +13,6 @@ const ID_PREFIX = 'alpha-tag';
 const List = styled.ul`
   padding-left: 0;
   list-style: none;
-`;
-
-const AlphaList = styled.div`
-  padding-right: ${ALPHA_INDEX_GUTTER};
 `;
 
 const LetterSection = styled.section`
@@ -59,10 +55,10 @@ export default function TagList({ tags }: TagListProps) {
   }
 
   return (
-    <AlphaList>
+    <div className="alpha-container">
       {groups.map(({ letter, items }) => (
         <LetterSection key={letter} id={sectionIdForLetter(ID_PREFIX, letter)}>
-          <LetterHeading>{letter}</LetterHeading>
+          <h2 className="letter-heading">{letter}</h2>
           <List>
             {items.map((tag) => (
               <li key={tag}>
@@ -73,6 +69,6 @@ export default function TagList({ tags }: TagListProps) {
         </LetterSection>
       ))}
       <AlphaIndex letters={letters} idPrefix={ID_PREFIX} />
-    </AlphaList>
+    </div>
   );
 }

@@ -26,6 +26,11 @@
   }
 }
 
+.flow {
+  display: flex;
+  gap: var(--space-sm);
+}
+
 .container {
   padding: var(--space-md);
 }
@@ -45,7 +50,6 @@
   }
 }
 
-/* deprecated? or page-wrapper? */
 .grow-wrapper {
   display: flex;
   flex-direction: column;

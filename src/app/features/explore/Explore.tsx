@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'gatsby';
-import styled from 'styled-components';
 import CollapseToggle from '../../components/CollapseToggle';
 import { ButtonGroup } from '../../components/forms';
 import CollapsibleSection from '../../components/CollapsibleSection';
@@ -8,20 +7,11 @@ import DrinkList from '../../components/DrinkList';
 import { getParams, setParam } from '../../lib/qs';
 import { filterDrinks, type DrinkWithFamily } from './drinkFilters';
 import { BASE_SPIRITS } from '../../config/tagTaxonomy';
-import { ALPHA_INDEX_GUTTER } from '../../components/AlphaIndex';
 import BarFilterNotice from '../my-bar/BarFilterNotice';
 import {
   useBarFilteredDrinks,
   FILTER_DRINKS,
 } from '../my-bar/useBarFilteredDrinks';
-
-const Controls = styled.div`
-  display: flex;
-
-  & > *:not(:first-child) {
-    margin-left: 0.6em;
-  }
-`;
 
 interface ExploreProps {
   drinks: DrinkWithFamily[];
@@ -59,7 +49,7 @@ export default function Explore({ drinks, imageMap }: ExploreProps) {
       <CollapsibleSection
         startExpanded={filtersSet}
         renderToggle={({ toggle, isExpanded, ariaControls }) => (
-          <Controls>
+          <div className="flow">
             <CollapseToggle
               isExpanded={isExpanded}
               onClick={toggle}
@@ -70,13 +60,10 @@ export default function Explore({ drinks, imageMap }: ExploreProps) {
             <Link className="button" to="/find-a-drink">
               Help me decide
             </Link>
-          </Controls>
+          </div>
         )}
       >
-        <div
-          className="card card--inset"
-          style={{ marginRight: ALPHA_INDEX_GUTTER }}
-        >
+        <div className="card card--inset alpha-container">
           <form
             className="grid-form"
             onSubmit={(event) => {

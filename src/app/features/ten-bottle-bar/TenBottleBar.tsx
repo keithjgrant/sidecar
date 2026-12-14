@@ -69,7 +69,7 @@ export default function TenBottleBar({
 
   return (
     <>
-      <div className="card">
+      <div className="card alpha-container">
         <form className="grid-form">
           <label>Type of vermouth</label>
           <ButtonGroup

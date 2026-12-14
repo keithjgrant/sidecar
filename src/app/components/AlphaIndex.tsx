@@ -1,87 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import styled from 'styled-components';
 import { sectionIdForLetter } from '../lib/alphaGroup';
-
-/** Right padding reserved for the fixed letter rail. */
-export const ALPHA_INDEX_GUTTER = '1.4em';
-
-const Rail = styled.nav`
-  position: fixed;
-  top: 50%;
-  right: 0;
-  z-index: var(--z-alpha-rail);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  transform: translateY(-50%);
-  padding: 0.25rem 0.15rem;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-
-  /* Clear overlay scrollbars (e.g. macOS “show when scrolling”). */
-  @media (min-width: 40em) {
-    right: 0.5rem;
-  }
-  @media (min-width: 75em) {
-    right: 0.85rem;
-  }
-`;
-
-const LetterButton = styled.button`
-  display: block;
-  margin: 0;
-  padding: 0.05em 0.35em;
-  border: 0;
-  background: transparent;
-  color: var(--brand-primary);
-  font-size: 0.7rem;
-  font-weight: 600;
-  line-height: 1.15;
-  cursor: pointer;
-
-  &:hover,
-  &:focus {
-    color: var(--white);
-    outline: 0;
-  }
-
-  &[data-active='true'] {
-    color: var(--white);
-  }
-`;
-
-const Hud = styled.div`
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  z-index: var(--z-alpha-hud);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 4.5rem;
-  height: 4.5rem;
-  transform: translate(-50%, -50%);
-  border-radius: var(--border-radius);
-  background: hsla(315, 5%, 12%, 0.85);
-  color: var(--white);
-  font-size: 2.4rem;
-  font-weight: 600;
-  pointer-events: none;
-`;
-
-export const LetterHeading = styled.h2`
-  position: sticky;
-  top: 0;
-  z-index: var(--z-alpha-heading);
-  margin: 0 0 0.4em;
-  padding: 0.35em 0.25em;
-  color: var(--gray-8);
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-`;
 
 function scrollToLetter(prefix: string, letter: string): void {
   const el = document.getElementById(sectionIdForLetter(prefix, letter));
@@ -170,9 +88,9 @@ export default function AlphaIndex({ letters, idPrefix }: AlphaIndexProps) {
 
   return (
     <>
-      <Rail ref={railRef} aria-label="Jump to letter">
+      <nav ref={railRef} className="alpha-rail" aria-label="Jump to letter">
         {letters.map((letter) => (
-          <LetterButton
+          <button
             key={letter}
             type="button"
             data-active={activeLetter === letter ? 'true' : 'false'}
@@ -183,11 +101,13 @@ export default function AlphaIndex({ letters, idPrefix }: AlphaIndexProps) {
             }}
           >
             {letter}
-          </LetterButton>
+          </button>
         ))}
-      </Rail>
+      </nav>
       {isScrubbing && activeLetter ? (
-        <Hud aria-hidden>{activeLetter}</Hud>
+        <div className="alpha-hud" aria-hidden>
+          {activeLetter}
+        </div>
       ) : null}
     </>
   );

@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import DrinkItem from './DrinkItem';
-import AlphaIndex, { ALPHA_INDEX_GUTTER, LetterHeading } from '../AlphaIndex';
+import AlphaIndex from '../AlphaIndex';
 import { sortDrinks } from '../../lib/drinkSort';
 import {
   groupByAlphaLetter,
@@ -23,10 +23,6 @@ const List = styled.ul`
     grid-gap: var(--space-md);
     grid-template-columns: repeat(auto-fill, minmax(20em, 1fr));
   }
-`;
-
-const AlphaList = styled.div`
-  padding-inline-end: ${ALPHA_INDEX_GUTTER};
 `;
 
 interface DrinkListProps {
@@ -67,15 +63,15 @@ export default function DrinkList({
         </div>
       ) : null}
       {useAlpha ? (
-        <AlphaList className="stack">
+        <div className="stack alpha-container">
           {groups.map(({ letter, items }) => (
             <section key={letter} id={sectionIdForLetter(ID_PREFIX, letter)}>
-              <LetterHeading>{letter}</LetterHeading>
+              <h2 className="letter-heading">{letter}</h2>
               <List>{items.map(renderDrink)}</List>
             </section>
           ))}
           <AlphaIndex letters={letters} idPrefix={ID_PREFIX} />
-        </AlphaList>
+        </div>
       ) : (
         <List>{sorted.map(renderDrink)}</List>
       )}

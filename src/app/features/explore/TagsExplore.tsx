@@ -7,7 +7,6 @@ import TagList from '../../components/TagList';
 import { getParams, setParam } from '../../lib/qs';
 import { TAG_KINDS, type TagKind } from '../../config/tagTaxonomy';
 import { filterTags } from './tagFilters';
-import { ALPHA_INDEX_GUTTER } from '../../components/AlphaIndex';
 
 const FilterBar = styled.div`
   margin-bottom: var(--gap-size);
@@ -54,7 +53,7 @@ export default function TagsExplore({ tags }: TagsExploreProps) {
             </CollapseToggle>
           )}
         >
-          <div className="card" style={{ marginRight: ALPHA_INDEX_GUTTER }}>
+          <div className="card alpha-container">
             <form
               className="grid-form"
               onSubmit={(event) => {
