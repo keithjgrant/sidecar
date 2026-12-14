@@ -26,6 +26,7 @@
   border: 0;
   padding-inline-end: 1.5rem;
   font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
 
   &::after {
     content: "";
@@ -46,6 +47,7 @@
 .bar-checkbox-grid {
   display: grid;
   grid-template-columns: 1fr;
+  padding: 2px;
   gap: var(--space-xs) var(--space-md);
   align-items: baseline;
 
@@ -61,6 +63,7 @@
 .bar-checkbox-columns {
   columns: 1;
   column-gap: var(--space-md);
+  padding: 2px;
 
   & > * + * {
     margin-block-start: var(--space-xs);
