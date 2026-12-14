@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'gatsby';
-import styled from 'styled-components';
 import AlphaIndex from './AlphaIndex';
 import {
   groupByAlphaLetter,
@@ -9,22 +8,6 @@ import {
 } from '../lib/alphaGroup';
 
 const ID_PREFIX = 'alpha-tag';
-
-const List = styled.ul`
-  padding-left: 0;
-  list-style: none;
-`;
-
-const LetterSection = styled.section`
-  margin-bottom: 0.5em;
-`;
-
-const TagLink = styled(Link)`
-  display: block;
-  padding: 0.5em 1em;
-  border: 1px solid var(--border-color);
-  text-decoration: none;
-`;
 
 interface TagListProps {
   tags: string[];
@@ -44,29 +27,29 @@ export default function TagList({ tags }: TagListProps) {
 
   if (!useAlpha) {
     return (
-      <List>
+      <ul className="tag-list">
         {sorted.map((tag) => (
           <li key={tag}>
-            <TagLink to={`/tags/${tag}`}>{tag}</TagLink>
+            <Link to={`/tags/${tag}`}>{tag}</Link>
           </li>
         ))}
-      </List>
+      </ul>
     );
   }
 
   return (
-    <div className="alpha-container">
+    <div className="alpha-container stack">
       {groups.map(({ letter, items }) => (
-        <LetterSection key={letter} id={sectionIdForLetter(ID_PREFIX, letter)}>
+        <section key={letter} id={sectionIdForLetter(ID_PREFIX, letter)}>
           <h2 className="letter-heading">{letter}</h2>
-          <List>
+          <ul className="tag-list">
             {items.map((tag) => (
               <li key={tag}>
-                <TagLink to={`/tags/${tag}`}>{tag}</TagLink>
+                <Link to={`/tags/${tag}`}>{tag}</Link>
               </li>
             ))}
-          </List>
-        </LetterSection>
+          </ul>
+        </section>
       ))}
       <AlphaIndex letters={letters} idPrefix={ID_PREFIX} />
     </div>

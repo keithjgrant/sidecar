@@ -9,3 +9,6 @@ Redesign TODO
 - revisit header (mobile & fullscreen)
 - do these secondary colors really work?
 - home screen link needed. replace back button?
+- lint errors
+  - mobile-nav.css
+  - page-title.css

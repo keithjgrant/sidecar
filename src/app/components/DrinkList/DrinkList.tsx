@@ -1,5 +1,4 @@
 import React from 'react';
-import styled from 'styled-components';
 import DrinkItem from './DrinkItem';
 import AlphaIndex from '../AlphaIndex';
 import { sortDrinks } from '../../lib/drinkSort';
@@ -12,18 +11,6 @@ import type { Drink } from '../../types';
 import type { DrinkItemProps } from './DrinkItem';
 
 const ID_PREFIX = 'alpha-drink';
-
-const List = styled.ul`
-  margin: 0;
-  padding-inline-start: 0;
-  list-style-type: none;
-
-  @media (min-width: 30em) {
-    display: grid;
-    grid-gap: var(--space-md);
-    grid-template-columns: repeat(auto-fill, minmax(20em, 1fr));
-  }
-`;
 
 interface DrinkListProps {
   drinks: Drink[];
@@ -67,13 +54,13 @@ export default function DrinkList({
           {groups.map(({ letter, items }) => (
             <section key={letter} id={sectionIdForLetter(ID_PREFIX, letter)}>
               <h2 className="letter-heading">{letter}</h2>
-              <List>{items.map(renderDrink)}</List>
+              <ul className="drink-list">{items.map(renderDrink)}</ul>
             </section>
           ))}
           <AlphaIndex letters={letters} idPrefix={ID_PREFIX} />
         </div>
       ) : (
-        <List>{sorted.map(renderDrink)}</List>
+        <ul className="drink-list">{sorted.map(renderDrink)}</ul>
       )}
     </>
   );

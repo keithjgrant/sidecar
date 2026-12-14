@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import styled from 'styled-components';
 import CollapseToggle from '../../components/CollapseToggle';
 import { ButtonGroup } from '../../components/forms';
 import CollapsibleSection from '../../components/CollapsibleSection';
@@ -7,10 +6,6 @@ import TagList from '../../components/TagList';
 import { getParams, setParam } from '../../lib/qs';
 import { TAG_KINDS, type TagKind } from '../../config/tagTaxonomy';
 import { filterTags } from './tagFilters';
-
-const FilterBar = styled.div`
-  margin-bottom: var(--gap-size);
-`;
 
 const KIND_OPTIONS: Array<TagKind | 'all'> = ['all', ...TAG_KINDS];
 
@@ -39,8 +34,8 @@ export default function TagsExplore({ tags }: TagsExploreProps) {
   const filtered = filterTags(tags, query, kind);
 
   return (
-    <>
-      <FilterBar>
+    <div className="stack">
+      <div>
         <CollapsibleSection
           startExpanded={filtersSet}
           renderToggle={({ toggle, isExpanded, ariaControls }) => (
@@ -86,12 +81,12 @@ export default function TagsExplore({ tags }: TagsExploreProps) {
             </form>
           </div>
         </CollapsibleSection>
-      </FilterBar>
+      </div>
       {!filtered.length ? (
         <p style={{ padding: '0 1em' }}>No tags matched your query</p>
       ) : (
         <TagList tags={filtered} />
       )}
-    </>
+    </div>
   );
 }

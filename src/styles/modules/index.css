@@ -7,6 +7,7 @@
 @import "./drink-card.css";
 @import "./card.css";
 @import "./card-tabs.css";
+@import "./lists.css";
 @import "./drink-item.css";
 @import "./drink-preview.css";
 @import "./favorite-button.css";
@@ -23,14 +24,3 @@
 @import "./bar-inventory.css";
 @import "./alpha-index.css";
 @import "./footer.css";
-
-/* TODO: clean up & consolidate */
-
-.footnote {
-  padding-top: 1em;
-  color: var(--gray-7);
-}
-
-.footnote a {
-  color: inherit;
-}

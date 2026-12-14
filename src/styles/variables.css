@@ -1,10 +1,11 @@
 /* UNUSED - old vars for reference */
+/*
 :root {
   --orange-hue: 29;
   --orange-4: hsl(var(--orange-hue), 80%, 40%);
   --orange-5: hsl(var(--orange-hue), 78%, 50%);
   --orange-6: hsl(var(--orange-hue), 82%, 60%);
-  --orange-7: hsl(var(--orange-hue), 85%, 70%); /* primary */
+  --orange-7: hsl(var(--orange-hue), 85%, 70%); /* primary * /
   --orange-8: hsl(var(--orange-hue), 87%, 80%);
   --orange-9: hsl(var(--orange-hue), 90%, 90%);
   --orange-sub-5: hsl(var(--orange-hue), 28%, 60%);
@@ -51,3 +52,4 @@
 
   --hero-height: 45svh;
 }
+*/

@@ -35,7 +35,7 @@ export default function DrinkItem({ drink }: DrinkItemProps) {
     <li>
       <Link key={drink.basename} to={drink.path} className="drink-item">
         <GlassSvg />
-        <div className="stack">
+        <div className="stack" data-stack-gap="sm">
           <div className="drink-item__name">{drink.title}</div>
           <ul className="tag-preview">
             {tags.map((tag) => (

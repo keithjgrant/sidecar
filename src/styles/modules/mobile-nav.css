@@ -2,7 +2,7 @@
   display: flex;
   justify-content: space-evenly;
   align-items: stretch;
-  gap: 0.25rem;
+  gap: var(--space-xxs);
   margin: 0;
   padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
 
@@ -18,7 +18,7 @@
     border-color 0.25s var(--ease-out);
 
   & > a {
-    flex: 0 1 50px;
+    flex: 0 1 75px;
     display: flex;
     justify-content: center;
     padding: 0.8rem 0.5rem;

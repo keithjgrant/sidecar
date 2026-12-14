@@ -21,3 +21,12 @@
 .text-small {
   font-size: var(--font-size-sm);
 }
+
+.footnote {
+  padding-top: 1em;
+  color: var(--gray-7);
+
+  & a {
+    color: inherit;
+  }
+}
