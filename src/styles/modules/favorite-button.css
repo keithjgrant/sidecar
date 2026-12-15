@@ -1,0 +1,16 @@
+.favorite-button {
+  display: inline-block;
+  padding: var(--space-xs);
+  border: 0;
+  background: transparent;
+  color: var(--text-brand);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--text-primary);
+  }
+
+  & svg {
+    height: 1.2em;
+  }
+}

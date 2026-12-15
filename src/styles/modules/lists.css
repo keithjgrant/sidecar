@@ -1,0 +1,24 @@
+.drink-list {
+  padding-inline-start: 0;
+  list-style-type: none;
+
+  @media (width >= 480px) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20em, 1fr));
+    gap: var(--space-md);
+  }
+}
+
+.tag-list {
+  padding-inline-start: 0;
+  list-style-type: none;
+
+  & a:any-link {
+    display: block;
+    padding: var(--space-md);
+    border: 1px solid var(--border-color);
+    background-color: color-mix(var(--bg-main) 50%, transparent);
+    text-decoration: none;
+    text-box: trim-both cap alphabetic;
+  }
+}

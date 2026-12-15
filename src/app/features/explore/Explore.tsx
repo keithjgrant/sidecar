@@ -1,33 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'gatsby';
-import styled from 'styled-components';
-import Card from '../../components/Card';
 import CollapseToggle from '../../components/CollapseToggle';
-import {
-  GridForm,
-  GridFormLabel,
-  ButtonGroup,
-  TextInput,
-} from '../../components/forms';
+import { ButtonGroup } from '../../components/forms';
 import CollapsibleSection from '../../components/CollapsibleSection';
 import DrinkList from '../../components/DrinkList';
 import { getParams, setParam } from '../../lib/qs';
 import { filterDrinks, type DrinkWithFamily } from './drinkFilters';
 import { BASE_SPIRITS } from '../../config/tagTaxonomy';
-import { ALPHA_INDEX_GUTTER } from '../../components/AlphaIndex';
 import BarFilterNotice from '../my-bar/BarFilterNotice';
 import {
   useBarFilteredDrinks,
   FILTER_DRINKS,
 } from '../my-bar/useBarFilteredDrinks';
-
-const Controls = styled.div`
-  display: flex;
-
-  & > *:not(:first-child) {
-    margin-left: 0.6em;
-  }
-`;
 
 interface ExploreProps {
   drinks: DrinkWithFamily[];
@@ -64,66 +48,77 @@ export default function Explore({ drinks, imageMap }: ExploreProps) {
     <>
       <CollapsibleSection
         startExpanded={filtersSet}
-        renderToggle={({ toggle, isExpanded }) => (
-          <Controls>
-            <CollapseToggle isExpanded={isExpanded} onClick={toggle}>
+        renderToggle={({ toggle, isExpanded, ariaControls }) => (
+          <div className="flow">
+            <CollapseToggle
+              isExpanded={isExpanded}
+              onClick={toggle}
+              ariaControls={ariaControls}
+            >
               Filter
             </CollapseToggle>
-            <Link className="button" to="/help-me-decide">
+            <Link className="button" to="/find-a-drink">
               Help me decide
             </Link>
-          </Controls>
+          </div>
         )}
       >
-        <Card style={{ marginRight: ALPHA_INDEX_GUTTER }}>
-          <GridForm
+        <div className="card card--inset alpha-container">
+          <form
+            className="grid-form"
             onSubmit={(event) => {
               event.preventDefault();
             }}
           >
-            <GridFormLabel props={{ htmlFor: 'drink-search' }}>
-              Search
-            </GridFormLabel>
-            <TextInput
-              id="drink-search"
-              name="q"
-              value={query}
-              placeholder="Filter by name"
-              onChange={(value) => {
-                setQuery(value);
-                setParam('q', value);
-              }}
-            />
-            <GridFormLabel>Base Spirit</GridFormLabel>
-            <ButtonGroup
-              name="base"
-              value={base}
-              options={['all', ...BASE_SPIRITS]}
-              onChange={(value) => {
-                setBase(value);
-                setParam('base', value);
-              }}
-            />
-            <GridFormLabel>Drink family</GridFormLabel>
-            <ButtonGroup
-              name="family"
-              value={family}
-              options={[
-                'all',
-                'sour',
-                'sidecar',
-                'old fashioned',
-                'martini',
-                'highball',
-                'flip',
-              ]}
-              onChange={(value) => {
-                setFamily(value);
-                setParam('family', value);
-              }}
-            />
-          </GridForm>
-        </Card>
+            <div className="form-group">
+              <label htmlFor="drink-search">Search</label>
+              <input
+                id="drink-search"
+                className="text-input"
+                type="search"
+                name="q"
+                value={query}
+                placeholder="Filter by name"
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setParam('q', e.target.value);
+                }}
+              />
+            </div>
+            <div className="form-group">
+              <label>Base Spirit</label>
+              <ButtonGroup
+                name="base"
+                value={base}
+                options={['all', ...BASE_SPIRITS]}
+                onChange={(value) => {
+                  setBase(value);
+                  setParam('base', value);
+                }}
+              />
+            </div>
+            <div className="form-group">
+              <label>Drink family</label>
+              <ButtonGroup
+                name="family"
+                value={family}
+                options={[
+                  'all',
+                  'sour',
+                  'sidecar',
+                  'old fashioned',
+                  'martini',
+                  'highball',
+                  'flip',
+                ]}
+                onChange={(value) => {
+                  setFamily(value);
+                  setParam('family', value);
+                }}
+              />
+            </div>
+          </form>
+        </div>
       </CollapsibleSection>
       <BarFilterNotice
         active={isFiltering}

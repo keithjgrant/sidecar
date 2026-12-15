@@ -1,26 +1,6 @@
 import React from 'react';
-import styled from 'styled-components';
 import BarTagCheckbox from './BarTagCheckbox';
 import type { BarCatalogItem as BarCatalogItemType } from '../../config/barConfig';
-
-const SpiritFamily = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  break-inside: avoid;
-  -webkit-column-break-inside: avoid;
-  page-break-inside: avoid;
-  margin-bottom: 0.85rem;
-`;
-
-const NestedChildren = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  margin-left: 0.35rem;
-  padding-left: 1.1rem;
-  border-left: 1px solid var(--card-border);
-`;
 
 interface BarCatalogItemProps {
   item: BarCatalogItemType;
@@ -34,14 +14,17 @@ export default function BarCatalogItem({
   onToggle,
 }: BarCatalogItemProps) {
   return (
-    <SpiritFamily>
+    <div className="bar-spirit-family stack" data-stack-gap="xs">
       <BarTagCheckbox
         tag={item.tag}
         checked={owned.has(item.tag)}
         onToggle={onToggle}
       />
       {item.children?.length ? (
-        <NestedChildren>
+        <div
+          className="bar-spirit-family bar-spirit-family__nested stack"
+          data-stack-gap="xs"
+        >
           {item.children.map((child) => (
             <BarTagCheckbox
               key={child}
@@ -50,8 +33,8 @@ export default function BarCatalogItem({
               onToggle={onToggle}
             />
           ))}
-        </NestedChildren>
+        </div>
       ) : null}
-    </SpiritFamily>
+    </div>
   );
 }

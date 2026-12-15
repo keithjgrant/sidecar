@@ -5,15 +5,13 @@ import styled from 'styled-components';
 import FeaturedBottleTile from './FeaturedBottleTile';
 import TileRow from './TileRow';
 import Footer from '../Footer';
+import NavDrink from '../svg/NavDrink';
+import NavCompass from '../svg/NavCompass';
+import NavTag from '../svg/NavTag';
+import NavStar from '../svg/NavStar';
+import NavBottles from '../svg/NavBottles';
 
 const nbsp = '\u00A0';
-
-const Card = styled.div`
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--gray-dark);
-`;
 
 const CardBoxDark = styled.div`
   background-color: var(--gray-dark);
@@ -96,21 +94,8 @@ interface HomeTilesProps {
   >;
 }
 
-const FullWidthLink = styled(Link)`
-  grid-column: 1 / 3;
-  border-bottom: 1px solid var(--card-border);
-`;
-
 const BorderLeftLink = styled(Link)`
   border-left: 1px solid var(--card-border);
-`;
-
-const SplitRowLink = styled(Link)`
-  border-bottom: 1px solid var(--card-border);
-`;
-
-const SplitRowBorderLeftLink = styled(BorderLeftLink)`
-  border-bottom: 1px solid var(--card-border);
 `;
 
 export default function HomeTiles({
@@ -119,19 +104,39 @@ export default function HomeTiles({
   bottleImageMap,
 }: HomeTilesProps) {
   return (
-    <Card>
-      <CardBoxDark>
-        <MainLinks
-          style={{ gridTemplateRows: '2fr 1fr 1fr', minHeight: '40vh' }}
-        >
-          <FullWidthLink to="/drinks">Browse Drinks</FullWidthLink>
-          <FullWidthLink to="/tags">Tags</FullWidthLink>
-          <SplitRowLink to="/my-bar">My Bar</SplitRowLink>
-          <SplitRowBorderLeftLink to="/favorites">
-            My Favorites
-          </SplitRowBorderLeftLink>
-        </MainLinks>
-      </CardBoxDark>
+    <div className="stack">
+      <div className="homelink-group">
+        <div className="homelink-group__em">
+          <Link to="/drinks">
+            <NavDrink />
+            All Drinks
+          </Link>
+        </div>
+        <div>
+          <Link to="/find-a-drink">
+            <NavCompass />
+            Find a Drink
+          </Link>
+        </div>
+        <div>
+          <Link to="/tags">
+            <NavTag />
+            Tags
+          </Link>
+        </div>
+        <div>
+          <Link to="/favorites">
+            <NavStar />
+            Favorites
+          </Link>
+        </div>
+        <div>
+          <Link to="/my-bar">
+            <NavBottles />
+            My Bar
+          </Link>
+        </div>
+      </div>
       <CardBoxDark>
         <FeaturedBottleTile imageMap={bottleImageMap} />
       </CardBoxDark>
@@ -155,6 +160,6 @@ export default function HomeTiles({
         <TileLink to="/about">About</TileLink>
       </CardBoxDark>
       <HomeFooter content={`Banner photo by Adam${nbsp}Jaime`} />
-    </Card>
+    </div>
   );
 }

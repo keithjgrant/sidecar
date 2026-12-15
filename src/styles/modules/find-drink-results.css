@@ -1,0 +1,9 @@
+.find-drink-results {
+  margin-block-start: var(--space-md);
+  padding-block-start: var(--space-md);
+  border-top: 1px solid var(--border-color);
+
+  @media (width >= 700px) {
+    margin-block-start: var(--space-lg);
+  }
+}

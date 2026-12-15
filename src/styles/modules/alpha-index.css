@@ -1,0 +1,92 @@
+body {
+  --_alpha-index-gutter: 0;
+
+  &:has(.alpha-rail) {
+    --_alpha-index-gutter: 1.4em;
+  }
+}
+
+.alpha-container {
+  margin-right: var(--_alpha-index-gutter);
+}
+
+.alpha-rail {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  z-index: var(--z-fixed);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transform: translateY(-50%);
+  padding: 0.25rem 0.15rem;
+  touch-action: none;
+  user-select: none;
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -webkit-user-select: none;
+
+  /* Clear overlay scrollbars (e.g. macOS “show when scrolling”). */
+  @media (width >= 40em) {
+    right: 0.5rem;
+  }
+
+  @media (width >= 75em) {
+    right: 0.85rem;
+  }
+
+  & > button {
+    display: block;
+    margin: 0;
+    padding: 0.05em var(--space-xs);
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    cursor: pointer;
+
+    &:hover,
+    &:focus {
+      color: var(--text-primary);
+      outline: 0;
+    }
+
+    &[data-active="true"] {
+      color: var(--text-primary);
+    }
+  }
+}
+
+.alpha-hud {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: var(--z-fixed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  transform: translate(-50%, -50%);
+  border-radius: var(--border-radius);
+  background-color: color-mix(var(--bg-inset) 85%, transparent);
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  font-size: var(--font-size-xxl);
+  font-weight: var(--font-weight-bold);
+  pointer-events: none;
+}
+
+.letter-heading {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-menu);
+  margin-inline-start: var(--space-xs);
+  padding: var(--space-xs) var(--space-xxs);
+  font-family: var(--font-body);
+  color: var(--text-subtle);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}

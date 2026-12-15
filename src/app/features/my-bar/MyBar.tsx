@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import styled from 'styled-components';
 import InstallBanner from '../../components/InstallBanner';
 import { subscribeStorageBlocked } from '../../storage/db';
 import { useBar } from '../../storage/bar';
@@ -8,15 +7,6 @@ import BarInventory from './BarInventory';
 import BarSettingsPanel from './BarSettingsPanel';
 import { type BarCatalogGroup } from '../../config/barConfig';
 import { getAllBarTags, getGroupTags } from './myBarUtils';
-
-const Warning = styled.p`
-  margin: 0 0 1rem;
-  padding: 0.75rem 0.9rem;
-  border: 1px solid var(--card-border);
-  border-radius: var(--border-radius);
-  background: var(--gray-dark);
-  color: var(--gray-8);
-`;
 
 export default function MyBar() {
   const {
@@ -62,10 +52,10 @@ export default function MyBar() {
       <InstallBanner />
 
       {storageBlocked && (
-        <Warning>
+        <p className="warning">
           Your bar can’t be saved yet because open tabs are preventing a
           database update. Close all Sidecar tabs, then open this page again.
-        </Warning>
+        </p>
       )}
 
       <BarSettingsPanel

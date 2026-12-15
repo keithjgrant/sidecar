@@ -4,8 +4,6 @@ import CardLayout from '../app/components/layouts/CardLayout';
 import Meta from '../app/components/Meta';
 import DrinkCard from '../app/components/drink/DrinkCard';
 
-const nbsp = '\u00A0';
-
 interface DrinkTemplateProps {
   data: {
     post: {
@@ -33,7 +31,9 @@ interface DrinkTemplateProps {
     };
     image?: {
       relativePath: string;
-      childImageSharp: { gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData };
+      childImageSharp: {
+        gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData;
+      };
     };
   };
 }
@@ -45,25 +45,9 @@ export default function DrinkTemplate({ data }: DrinkTemplateProps) {
     ...data.post.frontmatter,
     content: data.post.html,
   };
-  const slug = drink.path.replace('/drinks/', '');
-
-  let photoCredit;
-  if (drink.image && drink.image.photographer) {
-    const name = drink.image.photographer.replace(' ', nbsp);
-    photoCredit = (
-      <span>
-        Photo by{' '}
-        {drink.image.creditUrl ? (
-          <a href={drink.image.creditUrl}>{name}</a>
-        ) : (
-          name
-        )}
-      </span>
-    );
-  }
 
   return (
-    <CardLayout drinkName={slug} footerContent={photoCredit}>
+    <CardLayout>
       <DrinkCard drink={drink} imageData={data.image} />
     </CardLayout>
   );

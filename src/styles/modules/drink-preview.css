@@ -1,0 +1,56 @@
+.preview-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16em, 1fr));
+  gap: var(--space-md);
+  padding-inline-start: unset;
+  list-style-type: none;
+}
+
+.drink-preview {
+  --_icon-size: 100px;
+
+  position: relative;
+  display: block;
+  block-size: 100%;
+  padding: var(--space-md);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background-color: var(--bg-main);
+  background-image: linear-gradient(
+    to right,
+    color-mix(in oklch, var(--bg-main) 80%, black 20%),
+    var(--bg-main)
+  );
+  color: var(--text-primary);
+  text-decoration: none;
+  box-shadow: var(--box-shadow);
+
+  &:hover,
+  &:active {
+    border-color: var(--border-brand);
+    background-image: none;
+  }
+}
+
+.drink-preview__image {
+  position: absolute;
+  right: var(--space-md);
+  bottom: var(--space-md);
+
+  & svg {
+    color: color-mix(var(--bg-raised) 75%, transparent 25%);
+    height: var(--_icon-size);
+    width: var(--_icon-size);
+  }
+}
+
+.drink-preview__body {
+  flex: 2 0 0;
+}
+
+.drink-preview__title {
+  padding-inline-start: var(--space-md);
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  border-block-end: 1px solid var(--border-color-subtle);
+}

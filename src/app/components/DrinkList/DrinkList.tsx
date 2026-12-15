@@ -1,7 +1,6 @@
 import React from 'react';
-import styled from 'styled-components';
 import DrinkItem from './DrinkItem';
-import AlphaIndex, { ALPHA_INDEX_GUTTER, LetterHeading } from '../AlphaIndex';
+import AlphaIndex from '../AlphaIndex';
 import { sortDrinks } from '../../lib/drinkSort';
 import {
   groupByAlphaLetter,
@@ -12,26 +11,6 @@ import type { Drink } from '../../types';
 import type { DrinkItemProps } from './DrinkItem';
 
 const ID_PREFIX = 'alpha-drink';
-
-const List = styled.ul`
-  margin: 0;
-  padding-left: 0;
-  list-style-type: none;
-
-  @media (min-width: 30em) {
-    display: grid;
-    grid-gap: 1em;
-    grid-template-columns: repeat(auto-fill, minmax(20em, 1fr));
-  }
-`;
-
-const AlphaList = styled.div`
-  padding-right: ${ALPHA_INDEX_GUTTER};
-`;
-
-const LetterSection = styled.section`
-  margin-bottom: 1em;
-`;
 
 interface DrinkListProps {
   drinks: Drink[];
@@ -47,9 +26,7 @@ export default function DrinkList({
 }: DrinkListProps) {
   const sorted = sortDrinks(drinks, sortBy);
   const groups =
-    sortBy === 'name'
-      ? groupByAlphaLetter(sorted, (drink) => drink.title)
-      : [];
+    sortBy === 'name' ? groupByAlphaLetter(sorted, (drink) => drink.title) : [];
   const letters = groups.map((group) => group.letter);
   const useAlpha =
     sortBy === 'name' && shouldUseAlphaIndex(sorted.length, letters.length);
@@ -68,23 +45,22 @@ export default function DrinkList({
   return (
     <>
       {!sorted.length ? (
-        <p style={{ padding: '0 1em' }}>No drinks matched your query</p>
+        <div className="container">
+          <p>No drinks matched your query</p>
+        </div>
       ) : null}
       {useAlpha ? (
-        <AlphaList>
+        <div className="stack alpha-container">
           {groups.map(({ letter, items }) => (
-            <LetterSection
-              key={letter}
-              id={sectionIdForLetter(ID_PREFIX, letter)}
-            >
-              <LetterHeading>{letter}</LetterHeading>
-              <List>{items.map(renderDrink)}</List>
-            </LetterSection>
+            <section key={letter} id={sectionIdForLetter(ID_PREFIX, letter)}>
+              <h2 className="letter-heading">{letter}</h2>
+              <ul className="drink-list">{items.map(renderDrink)}</ul>
+            </section>
           ))}
           <AlphaIndex letters={letters} idPrefix={ID_PREFIX} />
-        </AlphaList>
+        </div>
       ) : (
-        <List>{sorted.map(renderDrink)}</List>
+        <ul className="drink-list">{sorted.map(renderDrink)}</ul>
       )}
     </>
   );

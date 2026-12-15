@@ -1,0 +1,64 @@
+/* drink summary in a list */
+.drink-item {
+  --_thumbnail-size: 3rem;
+
+  display: flex;
+  align-items: start;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-main);
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--text-primary);
+  }
+
+  &:focus {
+    z-index: 1;
+  }
+
+  img,
+  .svg-wrapper {
+    display: block;
+    width: var(--_thumbnail-size);
+    height: var(--_thumbnail-size);
+    object-fit: cover;
+
+    svg {
+      height: 100%;
+      padding: 1em;
+    }
+  }
+
+  @media (width >= 30em) {
+    --_thumbnail-size: 6em;
+  }
+}
+
+.drink-item__name {
+  font-size: var(--font-size-lg);
+  font-family: var(--font-display);
+  text-box: trim-both cap alphabetic;
+
+  @media (width >= 560px) {
+    font-size: var(--font-size-xl);
+  }
+}
+
+.tag-preview {
+  list-style: none;
+  padding-inline-start: unset;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  color: var(--text-interactive);
+  font-size: var(--font-size-sm);
+
+  & > li {
+    border-radius: var(--border-radius-sm);
+    padding: 0 var(--space-xxs);
+    text-box: trim-both cap alphabetic;
+  }
+}

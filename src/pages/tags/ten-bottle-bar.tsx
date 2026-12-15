@@ -2,7 +2,6 @@ import React from 'react';
 import { graphql, Link } from 'gatsby';
 import DrinkListLayout from '../../app/components/layouts/DrinkListLayout';
 import Meta from '../../app/components/Meta';
-import SimpleContent from '../../app/components/SimpleContent';
 import TenBottleBar from '../../app/features/ten-bottle-bar/TenBottleBar';
 
 import type { Drink } from '../../app/types';
@@ -14,21 +13,23 @@ interface TenBottleBarPageProps {
   };
 }
 
-export default function TenBottleBarPage({ data: { drinks, images } }: TenBottleBarPageProps) {
+export default function TenBottleBarPage({
+  data: { drinks, images },
+}: TenBottleBarPageProps) {
   const imageMap: Record<string, unknown> = {};
   images.edges.forEach(({ node: { name, childImageSharp } }) => {
     imageMap[name] = childImageSharp;
   });
   return (
     <DrinkListLayout title="Your Ten Bottle Bar">
-      <SimpleContent>
+      <div className="simple-content">
         <p>
           If you’ve stocked your{' '}
           <Link to="/ingredients/ten-bottle-bar">Ten Bottle Bar</Link>, you can
           make any of the drinks listed here. Use the options below to filter
           the results to match your bar.
         </p>
-      </SimpleContent>
+      </div>
       <TenBottleBar
         allDrinks={drinks.edges.map((item) => item.node.frontmatter)}
         imageMap={imageMap}
