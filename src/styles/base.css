@@ -83,6 +83,11 @@ select {
   border: 1px solid var(--border-brand);
 }
 
+select {
+  padding: var(--space-md);
+  text-box: trim-both cap alphabetic;
+}
+
 button {
   background-color: var(--bg-raised);
 }

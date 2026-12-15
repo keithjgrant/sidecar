@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { useStaticQuery, graphql } from 'gatsby';
 import '@fontsource/eb-garamond';
 import '@fontsource/josefin-sans/300.css';
@@ -59,12 +58,6 @@ function Meta({
     </>
   );
 }
-
-Meta.propTypes = {
-  description: PropTypes.string,
-  meta: PropTypes.arrayOf(PropTypes.object),
-  title: PropTypes.string.isRequired,
-};
 
 export default Meta;
 

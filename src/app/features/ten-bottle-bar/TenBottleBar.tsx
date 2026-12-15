@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import styled from 'styled-components';
 import {
   Checkbox,
   SplitLabel,
@@ -12,20 +11,6 @@ import type { Drink } from '../../types';
 import { FANCY_SYRUP_TAGS } from '../../config/tagTaxonomy';
 import { TENTH_BOTTLE_TAGS } from '../../config/tenBottleBar';
 import { formatBarLabel } from '../../lib/formatBarLabel';
-
-const CheckboxRow = styled(Checkbox)`
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-
-  @media (min-width: 500px) {
-    grid-column: 2;
-  }
-`;
-
-const SelectStart = styled(Select)`
-  justify-self: start;
-`;
 
 const TENTH_BOTTLE_OPTIONS: [string, string][] = [
   ['none', 'None'],
@@ -69,29 +54,33 @@ export default function TenBottleBar({
 
   return (
     <>
-      <div className="card alpha-container">
+      <div className="card card--inset alpha-container">
         <form className="grid-form">
-          <label>Type of vermouth</label>
-          <ButtonGroup
-            name="vermouth"
-            value={vermouth}
-            options={['sweet', 'blanc', 'dry']}
-            onChange={(value) => {
-              setVermouth(value);
-              setParam('vermouth', value);
-            }}
-          />
-          <label>Tenth bottle</label>
-          <SelectStart
-            id="tenth-bottle"
-            options={TENTH_BOTTLE_OPTIONS}
-            value={tenthBottle}
-            onChange={(value) => {
-              setTenthBottle(value);
-              setParam('bottle', value);
-            }}
-          />
-          <CheckboxRow
+          <div className="form-group">
+            <label>Type of vermouth</label>
+            <ButtonGroup
+              name="vermouth"
+              value={vermouth}
+              options={['sweet', 'blanc', 'dry']}
+              onChange={(value) => {
+                setVermouth(value);
+                setParam('vermouth', value);
+              }}
+            />
+          </div>
+          <div className="form-group">
+            <label>Tenth bottle</label>
+            <Select
+              id="tenth-bottle"
+              value={tenthBottle}
+              options={TENTH_BOTTLE_OPTIONS}
+              onChange={(value) => {
+                setTenthBottle(value);
+                setParam('bottle', value);
+              }}
+            />
+          </div>
+          <Checkbox
             id="include-syrups"
             checked={addSyrups}
             onChange={(value: boolean) => {

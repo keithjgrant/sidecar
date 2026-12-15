@@ -3,7 +3,6 @@ import { Link, graphql } from 'gatsby';
 import DrinkListLayout from '../app/components/layouts/DrinkListLayout';
 import Meta from '../app/components/Meta';
 import DrinkList from '../app/components/DrinkList';
-import SimpleContent from '../app/components/SimpleContent';
 
 import type { Drink } from '../app/types';
 
@@ -27,7 +26,10 @@ export default function TagTemplate({
   return (
     <DrinkListLayout title={`Tag: ${tag}`}>
       {content ? (
-        <SimpleContent dangerouslySetInnerHTML={{ __html: content.html }} />
+        <div
+          className="simple-content"
+          dangerouslySetInnerHTML={{ __html: content.html }}
+        />
       ) : null}
       <p>
         <Link className="button" to="/tags">

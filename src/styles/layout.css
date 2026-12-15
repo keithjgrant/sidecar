@@ -82,3 +82,7 @@
     overflow: auto;
   }
 }
+
+.simple-content {
+  padding-inline: var(--space-md);
+}

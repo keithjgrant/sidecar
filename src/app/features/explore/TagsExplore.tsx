@@ -48,36 +48,40 @@ export default function TagsExplore({ tags }: TagsExploreProps) {
             </CollapseToggle>
           )}
         >
-          <div className="card alpha-container">
+          <div className="card card--inset alpha-container">
             <form
               className="grid-form"
               onSubmit={(event) => {
                 event.preventDefault();
               }}
             >
-              <label htmlFor="tag-search">Search</label>
-              <input
-                id="tag-search"
-                className="text-input"
-                type="search"
-                name="q"
-                value={query}
-                placeholder="Filter tags"
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setParam('q', e.target.value);
-                }}
-              />
-              <label>Kind</label>
-              <ButtonGroup
-                name="kind"
-                value={kind}
-                options={KIND_OPTIONS}
-                onChange={(value) => {
-                  setKind(value as TagKind | 'all');
-                  setParam('kind', value);
-                }}
-              />
+              <div className="form-group">
+                <label htmlFor="tag-search">Search</label>
+                <input
+                  id="tag-search"
+                  className="text-input"
+                  type="search"
+                  name="q"
+                  value={query}
+                  placeholder="Filter tags"
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setParam('q', e.target.value);
+                  }}
+                />
+              </div>
+              <div className="form-group">
+                <label>Kind</label>
+                <ButtonGroup
+                  name="kind"
+                  value={kind}
+                  options={KIND_OPTIONS}
+                  onChange={(value) => {
+                    setKind(value as TagKind | 'all');
+                    setParam('kind', value);
+                  }}
+                />
+              </div>
             </form>
           </div>
         </CollapsibleSection>

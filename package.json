@@ -19,7 +19,8 @@
     "tsc": "tsc --noEmit",
     "prettier": "prettier",
     "test": "vitest",
-    "test:run": "vitest run"
+    "test:run": "vitest run",
+    "knip": "knip"
   },
   "dependencies": {
     "@fontsource/eb-garamond": "^5.3.0",

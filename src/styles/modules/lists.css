@@ -15,8 +15,10 @@
 
   & a:any-link {
     display: block;
-    padding: var(--space-sm) var(--space-md);
+    padding: var(--space-md);
     border: 1px solid var(--border-color);
+    background-color: color-mix(var(--bg-main) 50%, transparent);
     text-decoration: none;
+    text-box: trim-both cap alphabetic;
   }
 }
