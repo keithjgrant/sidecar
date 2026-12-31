@@ -24,12 +24,17 @@ const featuredBottles = {
     label: 'Green Chartreuse (and substitutes)',
   },
   '2027-01': {
+    tag: 'sparkling-wine',
+    label: 'Champagne',
+    image: 'champagne.jpg',
+  },
+  '2027-02': {
     tag: 'benedictine',
     label: 'Bénédictine',
     image: 'benedictine.jpg',
   },
-  '2027-02': { tag: 'maraschino', label: 'Maraschino' },
-  '2027-03': { tag: 'campari', label: 'Campari', image: 'campari.webp' },
+  '2027-03': { tag: 'maraschino', label: 'Maraschino' },
+  '2027-04': { tag: 'campari', label: 'Campari', image: 'campari.webp' },
 };
 
 module.exports = { featuredBottles };
